@@ -3,7 +3,7 @@ from services.research_service import ResearchService
 import inspect
 import agents.literature_review_agent as lra
 from components.theme import load_dark_theme, load_light_theme
-from components.sidebar import render_sidebar
+from components.topbar import render_topbar
 from components.chat import render_chat
 from components.tabs import render_tabs
 from components.status import render_status
@@ -26,16 +26,9 @@ st.set_page_config(
 # SIDEBAR
 # ==========================================================
 
-topic, max_papers, build, dark_mode = render_sidebar()
+topic, max_papers, build = render_topbar()
 
-# ==========================================================
-# THEME
-# ==========================================================
-# dark_mode = st.toggle("🌙 Dark Mode", value=True)
-if dark_mode:
-    load_dark_theme()
-else:
-    load_light_theme()
+load_light_theme()
 
 # ==========================================================
 # SESSION STATE
@@ -89,7 +82,7 @@ if build:
 # HEADER
 # ==========================================================
 
-render_header(dark_mode)
+render_header()
 
 # ==========================================================
 # DASHBOARD

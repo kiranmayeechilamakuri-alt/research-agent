@@ -11,3 +11,6 @@ groq
 grpcio==1.74.0
 grpcio-status
 openai
+fastapi 
+uvicorn 
+python-multipart
