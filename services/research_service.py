@@ -1,3 +1,4 @@
+from config import MOCK_MODE
 from coordinator import build_graph
 
 # from config import FAST_PAPER_GENERATION
@@ -8,6 +9,7 @@ from agents.rag_agent import RAGAgent
 # from agents.paper_generation.fast_paper_generator import FastPaperGenerator
 
 import logging
+from mock_data import MOCK_RESULT
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -34,7 +36,9 @@ class ResearchService:
         topic: str,
         max_papers: int = 5
     ):
-
+        if MOCK_MODE:
+            logger.info("MOCK_MODE is enabled. Returning mock data.")
+            return MOCK_RESULT
         state = {
             "topic": topic,
             "question": "",

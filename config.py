@@ -36,3 +36,5 @@ print("Groq API Key starts with:", GROQ_API_KEY[:8])
 # True  -> One Gemini call (fast)
 # False -> Multi-agent paper generation
 # FAST_PAPER_GENERATION = True
+
+MOCK_MODE = False
