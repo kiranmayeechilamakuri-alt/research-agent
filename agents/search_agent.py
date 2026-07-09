@@ -13,6 +13,7 @@ import arxiv
 from config import DEFAULT_MAX_PAPERS, PDF_DIR
 import os
 import requests
+import shutil
 
 @dataclass
 class PaperResult:
@@ -67,12 +68,32 @@ class SearchAgent:
 
         paper.local_pdf_path = filepath
         return paper
-    def run(self, query: str, download: bool = True) -> List[PaperResult]:
-        papers = self.search_arxiv(query)
-        if download:
-            papers = [self.download_pdf(p) for p in papers]
-        return papers
+    def run(self, query: str, download: bool = True):
 
+        if download:
+
+            self.clear_pdf_directory()
+
+        papers = self.search_arxiv(query)
+
+        if download:
+
+            papers = [
+
+                self.download_pdf(p)
+
+                for p in papers
+
+            ]
+
+        return papers
+    def clear_pdf_directory(self):
+
+        if os.path.exists(PDF_DIR):
+
+            shutil.rmtree(PDF_DIR)
+
+        os.makedirs(PDF_DIR, exist_ok=True)
 
 if __name__ == "__main__":
     agent = SearchAgent(max_results=3)

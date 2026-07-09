@@ -64,6 +64,7 @@ class ResearchService:
 
         logger.info("Running LangGraph Pipeline")
         final_state = self.graph.invoke(state)
+        self.rag = RAGAgent()
         self.ready = True
         return final_state
 

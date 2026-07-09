@@ -1,6 +1,3 @@
-# from datetime import datetime
-
-
 class CitationGenerator:
 
     @staticmethod
@@ -10,29 +7,13 @@ class CitationGenerator:
 
         for i, paper in enumerate(papers, start=1):
 
-            title = paper.title
+            title = getattr(paper, "title", "")
 
-            authors = ", ".join(str(a) for a in paper.authors)
+            authors = ", ".join(str(a) for a in getattr(paper, "authors", []))
 
             # --------------------------
             # Year
             # --------------------------
-
-            # published = getattr(paper, "published", None)
-
-            # if published:
-
-            #     if isinstance(published, str):
-
-            #         year = published[:4]
-
-            #     else:
-
-            #         year = str(published.year)
-
-            # else:
-
-            #     year = "n.d."
 
             published = getattr(paper, "published", "")
 
@@ -40,7 +21,7 @@ class CitationGenerator:
                 year = str(published)[:4]
             else:
                 year = "n.d."
-            
+
             # --------------------------
             # URL
             # --------------------------
@@ -55,7 +36,7 @@ class CitationGenerator:
 
                 ref = (
                     f"[{i}] {authors}, "
-                    f'"{title}," '
+                    f"\"{title},\" "
                     f"arXiv, {year}. "
                     f"Available: {url}"
                 )
@@ -70,7 +51,8 @@ class CitationGenerator:
                     f"{authors} "
                     f"({year}). "
                     f"{title}. "
-                    f"arXiv. {url}"
+                    f"arXiv. "
+                    f"{url}"
                 )
 
             # --------------------------
@@ -81,8 +63,35 @@ class CitationGenerator:
 
                 ref = (
                     f"{authors}. "
-                    f'"{title}." '
-                    f"arXiv, {year}, {url}."
+                    f"\"{title}.\" "
+                    f"arXiv, {year}. "
+                    f"{url}"
+                )
+
+            # --------------------------
+            # Chicago
+            # --------------------------
+
+            elif style == "Chicago":
+
+                ref = (
+                    f"{authors}. "
+                    f"\"{title}.\" "
+                    f"arXiv ({year}). "
+                    f"{url}"
+                )
+
+            # --------------------------
+            # Harvard
+            # --------------------------
+
+            elif style == "Harvard":
+
+                ref = (
+                    f"{authors} "
+                    f"({year}) "
+                    f"{title}. "
+                    f"Available at: {url}"
                 )
 
             # --------------------------
@@ -94,12 +103,12 @@ class CitationGenerator:
                 key = paper.paper_id.replace(".", "_")
 
                 ref = f"""@article{{{key},
-                        title={{{title}}},
-                        author={{{authors}}},
-                        year={{{year}}},
-                        journal={{arXiv}},
-                        url={{{url}}}
-                        }}"""
+  title={{ {title} }},
+  author={{ {authors} }},
+  year={{ {year} }},
+  journal={{arXiv}},
+  url={{ {url} }}
+}}"""
 
             else:
 
@@ -108,3 +117,44 @@ class CitationGenerator:
             refs.append(ref)
 
         return refs
+
+    # ============================================================
+    # Returns ALL citation styles at once
+    # ============================================================
+
+    @staticmethod
+    def generate_all(papers):
+
+        return {
+
+            "IEEE": CitationGenerator.generate(
+                papers,
+                "IEEE"
+            ),
+
+            "APA": CitationGenerator.generate(
+                papers,
+                "APA"
+            ),
+
+            "MLA": CitationGenerator.generate(
+                papers,
+                "MLA"
+            ),
+
+            "Chicago": CitationGenerator.generate(
+                papers,
+                "Chicago"
+            ),
+
+            "Harvard": CitationGenerator.generate(
+                papers,
+                "Harvard"
+            ),
+
+            "BibTeX": CitationGenerator.generate(
+                papers,
+                "BibTeX"
+            ),
+
+        }

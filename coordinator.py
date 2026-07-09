@@ -91,19 +91,43 @@ def search_node(state: ResearchState) -> Dict[str, Any]:
 
 
 def parse_and_index_node(state: ResearchState) -> Dict[str, Any]:
+
     logger.info("PDF Parser Started")
+
     parser = PDFParsingAgent()
+
     store = VectorStore()
+
+    # Clear previous topic
+    store.reset_collection()
+
     total_chunks = 0
+
     for paper in state["papers"]:
+
         if not paper.local_pdf_path:
             continue
-        chunks = parser.parse(paper.local_pdf_path, paper.paper_id, paper.title)
+
+        chunks = parser.parse(
+            paper.local_pdf_path,
+            paper.paper_id,
+            paper.title
+        )
+
         store.add_chunks(chunks)
+
         total_chunks += len(chunks)
-    log = state.get("log", []) + [f"PDF Parsing + Vector Store: indexed {total_chunks} chunks"]
+
+    log = state.get("log", []) + [
+        f"PDF Parsing + Vector Store: indexed {total_chunks} chunks"
+    ]
+
     logger.info(">>> PDF Parser Finished")
-    return {"total_chunks": total_chunks, "log": log}
+
+    return {
+        "total_chunks": total_chunks,
+        "log": log
+    }
 
 # def literature_review_node(state: ResearchState) -> Dict[str, Any]:
 #     print(">>> Literature Review Started")
