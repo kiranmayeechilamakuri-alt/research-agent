@@ -17,6 +17,9 @@ class Chunk:
     chunk_id: str
     paper_id: str
     paper_title: str
+    authors: str
+    published: str
+    summary: str
     text: str
     page: int
 
@@ -53,7 +56,7 @@ class PDFParsingAgent:
                 break
         return [c for c in chunks if c]
 
-    def parse(self, pdf_path: str, paper_id: str, paper_title: str) -> List[Chunk]:
+    def parse(self, pdf_path: str, paper_id: str, paper_title: str, authors: str, published: str, summary: str) -> List[Chunk]:
         pages = self.extract_text(pdf_path)
         all_chunks = []
         for page_num, page_text in pages:
@@ -63,6 +66,9 @@ class PDFParsingAgent:
                         chunk_id=f"{paper_id}_p{page_num}_c{idx}",
                         paper_id=paper_id,
                         paper_title=paper_title,
+                        authors=", ".join(authors),
+                        published=published,
+                        summary=summary,
                         text=chunk,
                         page=page_num,
                     )

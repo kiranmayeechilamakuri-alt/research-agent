@@ -58,14 +58,32 @@ class RAGAgent:
         for h in hits:
 
             title = h["metadata"].get("paper_title", "Unknown")
+            authors = h["metadata"]["authors"]
+            published = h["metadata"]["published"]
+            summary = h["metadata"]["summary"]
             page = h["metadata"].get("page", "?")
+            text = h["text"]        
 
             blocks.append(
                 f"""
-[Source: {title}, Page {page}]
+                ###############################
 
-{h["text"]}
-"""
+                Paper Title: {title}
+
+                Authors: {authors}
+
+                Published: {published}
+
+                Abstract:
+                {summary}
+
+                Page: {page}
+
+                Content:
+                {text}
+
+                ###############################
+                """
             )
 
         return "\n\n-------------------------\n\n".join(blocks)

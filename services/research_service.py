@@ -9,6 +9,7 @@ from agents.rag_agent import RAGAgent
 # from agents.paper_generation.fast_paper_generator import FastPaperGenerator
 
 import logging
+import threading
 from mock_data import MOCK_RESULT
 
 logging.basicConfig(level=logging.INFO)
@@ -29,6 +30,7 @@ class ResearchService:
 
         self.ready = False
 
+        self._build_lock = threading.Lock()
     ##########################################################
 
     def build_knowledge_base(
@@ -39,35 +41,41 @@ class ResearchService:
         if MOCK_MODE:
             logger.info("MOCK_MODE is enabled. Returning mock data.")
             return MOCK_RESULT
-        state = {
-            "topic": topic,
-            "question": "",
-            "max_papers": max_papers,
-            "papers": [],
-            "total_chunks": 0,
-            "literature_review": "",
-            "review_sources": [],
-            "cross_paper_analysis": "",
-            "cross_paper_sources": [],
-            "research_gaps": "",
-            "title": "",
-            "abstract": "",
-            "introduction": "",
-            "methodology": "",
-            "future_work": "",
-            "conclusion": "",
-            "paper": "",
-            "answer": "",
-            "sources": [],
-            "log": []
-        }
+        
+        if not self._build_lock.acquire(blocking=False):
+            logger.warning("Build already in progress — rejecting overlapping request")
+            return {"error": "A build is already in progress. Please wait for it to finish."}
+        try:
+            state = {
+                "topic": topic,
+                "question": "",
+                "max_papers": max_papers,
+                "papers": [],
+                "total_chunks": 0,
+                "literature_review": "",
+                "review_sources": [],
+                "cross_paper_analysis": "",
+                "cross_paper_sources": [],
+                "research_gaps": "",
+                "title": "",
+                "abstract": "",
+                "introduction": "",
+                "methodology": "",
+                "future_work": "",
+                "conclusion": "",
+                "paper": "",
+                "answer": "",
+                "sources": [],
+                "log": []
+            }
 
-        logger.info("Running LangGraph Pipeline")
-        final_state = self.graph.invoke(state)
-        self.rag = RAGAgent()
-        self.ready = True
-        return final_state
-
+            logger.info("Running LangGraph Pipeline")
+            final_state = self.graph.invoke(state)
+            self.rag = RAGAgent()
+            self.ready = True
+            return final_state
+        finally:
+            self._build_lock.release()
     ##########################################################
 
     def ask_question(

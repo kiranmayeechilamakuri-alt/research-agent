@@ -55,6 +55,9 @@ class VectorStore:
                 {
                     "paper_id": c.paper_id,
                     "paper_title": c.paper_title,
+                    "authors": c.authors,
+                    "published": c.published,
+                    "summary": c.summary,
                     "page": c.page,
                 }
                 for c in chunks

@@ -9,6 +9,12 @@ Example:
                     "How do RAG systems handle multi-document reasoning?" 4
 """
 import sys
+import json
+import time
+
+from fastapi.responses import StreamingResponse
+
+from utils.status_manager import status_queue
 from coordinator import build_graph, ResearchState
 
 
@@ -60,7 +66,13 @@ def main():
     print("\nSOURCES:")
     for s in final_state["sources"]:
         print(f"  - {s}")
-
+        
+def event_stream():
+    while True:
+        if not status_queue.empty():
+            data = status_queue.get()
+            yield f"data: {json.dumps(data)}\n\n"
+        time.sleep(0.2)
 
 if __name__ == "__main__":
     main()
