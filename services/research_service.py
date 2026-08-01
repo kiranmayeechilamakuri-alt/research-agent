@@ -1,15 +1,10 @@
 from config import MOCK_MODE
 from coordinator import build_graph
 
-# from config import FAST_PAPER_GENERATION
-
 from agents.rag_agent import RAGAgent
 
-# from agents.paper_generation.paper_orchestrator import PaperOrchestrator
-# from agents.paper_generation.fast_paper_generator import FastPaperGenerator
-
-import logging
 import threading
+import logging
 from mock_data import MOCK_RESULT
 
 logging.basicConfig(level=logging.INFO)
@@ -24,13 +19,13 @@ class ResearchService:
 
         self.rag = RAGAgent()
 
-        # self.paper_orchestrator = PaperOrchestrator()
-
-        # self.fast_generator = FastPaperGenerator()
-
         self.ready = False
 
+        # NEW: guards against overlapping /build calls racing on the
+        # shared vector store (double-click, React StrictMode double
+        # firing, client-side retry-on-timeout, concurrent tabs, etc.)
         self._build_lock = threading.Lock()
+
     ##########################################################
 
     def build_knowledge_base(
@@ -41,10 +36,13 @@ class ResearchService:
         if MOCK_MODE:
             logger.info("MOCK_MODE is enabled. Returning mock data.")
             return MOCK_RESULT
-        
+
+        # NEW: reject overlapping builds instead of racing on the
+        # shared Chroma collection
         if not self._build_lock.acquire(blocking=False):
-            logger.warning("Build already in progress — rejecting overlapping request")
+            logger.warning("Build already in progress - rejecting overlapping request")
             return {"error": "A build is already in progress. Please wait for it to finish."}
+
         try:
             state = {
                 "topic": topic,
@@ -70,12 +68,28 @@ class ResearchService:
             }
 
             logger.info("Running LangGraph Pipeline")
-            final_state = self.graph.invoke(state)
+
+            # NEW: catch pipeline failures so they surface as a
+            # visible {"error": ...} response instead of a silent
+            # 500 that leaves the UI frozen mid-pipeline
+            try:
+                final_state = self.graph.invoke(state)
+            except Exception as e:
+                logger.exception("Pipeline failed")
+                try:
+                    from utils.status_manager import publish
+                    publish("Pipeline", f"Failed: {e}")
+                except Exception:
+                    pass
+                return {"error": str(e)}
+
             self.rag = RAGAgent()
             self.ready = True
             return final_state
+
         finally:
             self._build_lock.release()
+
     ##########################################################
 
     def ask_question(

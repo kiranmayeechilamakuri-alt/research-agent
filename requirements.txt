@@ -14,3 +14,5 @@ openai
 fastapi 
 uvicorn 
 python-multipart
+pybtex
+biopython

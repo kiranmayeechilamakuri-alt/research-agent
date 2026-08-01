@@ -81,7 +81,9 @@ if __name__ == "__main__":
     agent = PDFParsingAgent()
     path = sys.argv[1] if len(sys.argv) > 1 else None
     if path:
-        chunks = agent.parse(path, paper_id="test", paper_title="Test Paper")
+        chunks = agent.parse(pdf_path=path,paper_id="test",paper_title="Test Paper",authors=["Test Author"],
+        published="2025",
+        summary="Test Summary")
         print(f"Extracted {len(chunks)} chunks")
         if chunks:
             print(chunks[0].text[:300])

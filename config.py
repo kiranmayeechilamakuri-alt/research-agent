@@ -1,5 +1,6 @@
 import os
 from dotenv import load_dotenv
+DOWNLOAD_TARGET = 20
 
 load_dotenv()
 
@@ -38,3 +39,22 @@ print("Groq API Key starts with:", GROQ_API_KEY[:8])
 # FAST_PAPER_GENERATION = True
 
 MOCK_MODE = False
+
+
+
+# ------------------------------------------------
+
+SEMANTIC_API_KEY = os.getenv(
+     "SEMANTIC_API_KEY",
+     ""
+ )
+
+CORE_API_KEY = os.getenv(
+    "CORE_API_KEY",
+    ""
+)
+
+OPENALEX_EMAIL = os.getenv(
+    "OPENALEX_EMAIL",
+    ""
+)

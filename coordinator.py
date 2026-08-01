@@ -21,6 +21,7 @@ Research Gap Analysis
 from typing import TypedDict, List, Dict, Any
 
 from langgraph.graph import StateGraph, END
+from config import DOWNLOAD_TARGET
 
 from agents.search_agent import SearchAgent, PaperResult
 from agents.pdf_parser import PDFParsingAgent
@@ -28,6 +29,9 @@ from agents.vector_store import VectorStore
 from agents.literature_review_agent import LiteratureReviewAgent
 from agents.cross_paper_reasoning_agent import CrossPaperReasoningAgent
 from agents.research_gap_agent import ResearchGapAgent
+from agents.pdf_download_agent import PDFDownloadAgent
+# from agents.pdf_validation_agent import PDFValidationAgent
+from agents.enrichment_agent import EnrichmentAgent
 
 from utils.status_manager import publish
 
@@ -98,15 +102,70 @@ def search_node(state: ResearchState):
 
     publish("Search Agent", "Running")
 
+    SEARCH_LIMIT = min(max(
+        state["max_papers"] * 3,30),
+        50
+    )
+
     agent = SearchAgent(
-        max_results=state["max_papers"]
+        max_results=SEARCH_LIMIT
     )
 
     papers = agent.run(
         state["topic"],
-        download=True
+        download=False
     )
 
+    retrieved_count = len(papers)
+    
+    ####################################################
+    # Metadata Enrichment
+    ####################################################
+
+    enricher = EnrichmentAgent()
+
+    papers = enricher.enrich(papers)
+
+    ####################################################
+    # PDF Download
+    ####################################################
+
+    downloader = PDFDownloadAgent()
+
+    papers = downloader.download(
+        papers,
+        max_downloads=DOWNLOAD_TARGET
+    )
+
+    downloaded_count = len(papers)
+    
+    
+    
+    print()
+    print("=" * 60)
+    print(f"Ranked Papers Available : {retrieved_count}")
+    print(f"Target Downloads        : {DOWNLOAD_TARGET}")
+    print("=" * 60)
+
+    # validator = PDFValidationAgent()
+
+    # papers = validator.validate(papers)
+    
+    
+    # downloader = PDFDownloadAgent()
+    # # DOWNLOAD_TARGET = min(20, len(papers))
+
+    # papers = downloader.download(
+    #     papers,
+    #     max_downloads=DOWNLOAD_TARGET
+    # )
+
+    # downloaded_count = len(papers)
+
+    publish(
+        "Search Agent",
+        f"Retrieved {retrieved_count} | Downloaded {downloaded_count}"
+    )
     publish(
         "Search Agent",
         f"Completed ({len(papers)} Papers)"
@@ -120,12 +179,12 @@ def search_node(state: ResearchState):
 
         "log": state["log"] + [
 
-            f"Found {len(papers)} papers"
+            # f"Found {len(papers)} papers"
+            f"Retrieved {retrieved_count} papers, Downloaded {downloaded_count} PDFs"
 
         ]
 
     }
-
 
 # ==========================================================
 # PDF Parsing + Vector Store
@@ -148,8 +207,9 @@ def parse_and_index_node(state: ResearchState):
 
     for paper in state["papers"]:
 
+        # Skip papers whose PDF could not be downloaded
         if not paper.local_pdf_path:
-
+            logger.warning(f"Skipping {paper.title} because PDF was not downloaded.")
             continue
 
         chunks = parser.parse(
@@ -164,15 +224,14 @@ def parse_and_index_node(state: ResearchState):
 
             published=paper.published,
 
-            summary=paper.summary,
+            summary=paper.abstract,
 
         )
 
         store.add_chunks(chunks)
 
         total_chunks += len(chunks)
-
-    publish(
+        publish(
 
         "Vector Store",
 

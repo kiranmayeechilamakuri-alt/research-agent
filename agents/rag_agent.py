@@ -11,6 +11,7 @@ from openai import OpenAI
 
 from config import GROQ_API_KEY, GROQ_MODEL
 from agents.vector_store import VectorStore
+from agents.evidence_analyzer import EvidenceAnalyzer
 
 
 SYSTEM_PROMPT = """
@@ -36,6 +37,7 @@ class RAGAgent:
     def __init__(self, vector_store: VectorStore = None):
 
         self.store = vector_store or VectorStore()
+        self.analyzer = EvidenceAnalyzer()
 
         self.client = OpenAI(
             api_key=GROQ_API_KEY,
@@ -96,20 +98,112 @@ class RAGAgent:
 
             return {
                 "answer": "No indexed papers found.",
-                "sources": []
+                "sources": [],
+                "confidence": 0,
+
+                "confidence_level": "Low",
+
+                "reason": "No retrieved evidence."
             }
+        # ------------------------------------------
+        # Evidence Analysis
+        # ------------------------------------------
+
+        analysis = self.analyzer.analyze(hits)
+        print("\n========== Evidence Analysis ==========")
+        print(f"Confidence Score   : {analysis.confidence_score}")
+        print(f"Confidence Level   : {analysis.confidence_level}")
+        print(f"Allow Answer       : {analysis.allow_answer}")
+        print(f"Retrieved Chunks   : {analysis.retrieved_chunks}")
+        print(f"Unique Papers      : {analysis.unique_papers}")
+        print(f"Average Similarity : {analysis.average_similarity}")
+        print(f"Maximum Similarity : {analysis.maximum_similarity}")
+        print(f"Reason             : {analysis.reason}")
+        print("=======================================\n")
+        
+        print("\nRetrieved Documents\n")
+
+        for i, hit in enumerate(hits, start=1):
+
+            print("=" * 70)
+
+            print(i)
+
+            print(hit["metadata"]["paper_title"])
+
+            print(hit["distance"])
+
+        papers = sorted(
+
+            list(
+
+                set(
+
+                    h["metadata"]["paper_title"]
+
+                    for h in hits
+
+                )
+
+            )
+
+        )
+
+        # ------------------------------------------
+        # Reject if confidence is LOW
+        # ------------------------------------------
+
+        if not analysis.allow_answer:
+
+            return {
+
+                "answer": (
+                    "I couldn't find enough supporting evidence "
+                    "in the indexed literature to answer this "
+                    "question reliably."
+                ),
+
+                "sources": papers,
+
+                "confidence": analysis.confidence_score,
+
+                "confidence_level": analysis.confidence_level,
+
+                "reason": analysis.reason,
+
+                "retrieved_chunks": analysis.retrieved_chunks,
+
+                "unique_papers": analysis.unique_papers,
+
+                "average_similarity": analysis.average_similarity,
+
+                "maximum_similarity": analysis.maximum_similarity
+
+            }    
 
         context = self.build_context(hits)
 
         prompt = f"""
-Question
+        Evidence Confidence
 
-{question}
+        {analysis.confidence_level}
 
-Retrieved Passages
+        Question
 
-{context}
-"""
+        {question}
+
+        Retrieved Passages
+
+        {context}
+
+        Instructions
+
+        Use ONLY the retrieved passages.
+
+        If information is missing, explicitly state that.
+
+        Do not invent facts.
+        """
 
         response = self.client.chat.completions.create(
 
@@ -148,7 +242,22 @@ Retrieved Passages
 
             "answer": answer,
 
-            "sources": papers
+            "sources": papers,
+            
+            "confidence": analysis.confidence_score,
+
+            "confidence_level": analysis.confidence_level,
+
+            "reason": analysis.reason,
+
+            "retrieved_chunks": analysis.retrieved_chunks,
+
+            "unique_papers": analysis.unique_papers,
+
+            "average_similarity": analysis.average_similarity,
+
+            "maximum_similarity": analysis.maximum_similarity
+
 
         }
 
