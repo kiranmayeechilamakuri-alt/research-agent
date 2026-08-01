@@ -7,7 +7,7 @@ Enriches paper metadata before PDF downloading.
 from typing import List
 
 from agents.base import PaperResult
-
+from utils.logger import logger
 
 class EnrichmentAgent:
 
@@ -16,10 +16,10 @@ class EnrichmentAgent:
         papers: List[PaperResult]
     ) -> List[PaperResult]:
 
-        print()
-        print("=" * 60)
-        print("Metadata Enrichment")
-        print("=" * 60)
+        logger.info("")
+        logger.info("=" * 60)
+        logger.info("Metadata Enrichment")
+        logger.info("=" * 60)
 
         for paper in papers:
 
@@ -40,11 +40,11 @@ class EnrichmentAgent:
             if getattr(paper, "citation_count", 0):
                 score += 1
 
-            print(
+            logger.info(
                 f"{paper.title[:60]:60}  "
                 f"Metadata Score : {score}/5"
             )
 
-        print("=" * 60)
+        logger.info("=" * 60)
 
         return papers

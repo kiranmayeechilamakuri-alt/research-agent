@@ -21,6 +21,7 @@ from typing import List, Optional
 
 from config import PDF_DIR
 from agents.base import PaperResult
+from utils.logger import logger
 
 UNPAYWALL_EMAIL = os.getenv("UNPAYWALL_EMAIL", "research-assistant@example.com")
 
@@ -160,13 +161,15 @@ class PDFDownloadAgent:
     # ------------------------------------------------------------------
 
     def _try_download(self, paper: PaperResult, filepath: str) -> bool:
-        urls = self._candidate_urls(paper)  # NEW: computed once, reused below
 
-        print()
-        print(f"Candidate URLs for: {paper.title[:60]}")
+        logger.info("Entering _try_download()")
+        urls = self._candidate_urls(paper)
+        logger.info(f"Found {len(urls)} candidate URLs")
+        logger.info("")
+        logger.info(f"Candidate URLs for: {paper.title[:60]}")
 
         for u in urls:
-            print("   ", u)
+            logger.info(f"    {u}")
 
         for url in urls:  # NEW: reuses the list computed above instead of
                            # re-calling _candidate_urls() a second time
@@ -196,13 +199,13 @@ class PDFDownloadAgent:
                     return True
 
                 content_type = response.headers.get("Content-Type", "")
-                print(f"  [SKIP] {url[:70]} -> not a PDF "
+                logger.info(f"  [SKIP] {url[:70]} -> not a PDF "
                       f"(Content-Type: {content_type}, "
                       f"signature check failed)")
                 continue
 
             except Exception as e:
-                print(f"  [FAILED] {url[:70]} -> {e}")
+                logger.info(f"  [FAILED] {url[:70]} -> {e}")
                 continue
 
         return False
@@ -218,22 +221,49 @@ class PDFDownloadAgent:
     ) -> List[PaperResult]:
 
         downloaded = []
+        downloaded_ids = set()
         source_counts = {}
         cap = None
-        if max_downloads is not None and self.max_per_source_ratio < 1.0:
-            cap = max(1, int(max_downloads * self.max_per_source_ratio))
+
+        if (
+            max_downloads is not None
+            and self.max_per_source_ratio < 1.0
+        ):
+            cap = max(
+                1,
+                int(max_downloads * self.max_per_source_ratio)
+            )
+
+        attempted = 0
+        successful = 0
 
         for paper in papers:
+            if paper.paper_id in downloaded_ids:
+                continue
 
-            if max_downloads is not None and len(downloaded) >= max_downloads:
+            if (
+                max_downloads is not None
+                and successful >= max_downloads
+            ):
                 break
+
+            attempted += 1
+            logger.info("-" * 80)
+            logger.info(f"Paper #{attempted}")
+            logger.info(f"Source : {paper.source}")
+            logger.info(f"Title  : {paper.title}")
+            logger.info(f"Progress: {successful}/{max_downloads} PDFs downloaded")
 
             # Enforce per-source cap so one provider can't dominate
             if cap is not None and source_counts.get(paper.source, 0) >= cap:
+                logger.info(
+                    f"[SKIP SOURCE CAP] {paper.source} "
+                    f"({source_counts[paper.source]}/{cap})"
+                )
                 continue
 
             if not paper.pdf_url and not getattr(paper, "doi", None) and not getattr(paper, "pmcid", None):
-                print(f"[SKIP] {paper.title[:60]} (no PDF URL, DOI, or PMCID)")
+                logger.info(f"[SKIP] {paper.title[:60]} (no PDF URL, DOI, or PMCID)")
                 continue
 
             safe_name = paper.paper_id.replace("/", "_").replace(":", "_")
@@ -242,26 +272,53 @@ class PDFDownloadAgent:
             if os.path.exists(filepath):
                 paper.local_pdf_path = filepath
                 downloaded.append(paper)
-                source_counts[paper.source] = source_counts.get(paper.source, 0) + 1
+                downloaded_ids.add(paper.paper_id)
+                successful += 1
+                source_counts[paper.source] = (
+                    source_counts.get(paper.source, 0) + 1
+                )
+                logger.info(f"[EXISTS] {paper.title[:60]}")
                 continue
 
-            print(f"Downloading {paper.source}: {paper.title[:60]}")
+            logger.info(
+                f"Progress: {successful}/{max_downloads} PDFs downloaded "
+                f"({attempted} papers checked)"
+            )
+
+            logger.info(f"Downloading {paper.source}: {paper.title[:60]}")
+
             success = self._try_download(paper, filepath)
 
             if success:
                 paper.local_pdf_path = filepath
                 downloaded.append(paper)
-                source_counts[paper.source] = source_counts.get(paper.source, 0) + 1
-            else:
-                print(f"Failed all candidates: {paper.title[:60]}")
+                downloaded_ids.add(paper.paper_id)
+                successful += 1
+                source_counts[paper.source] = (
+                    source_counts.get(paper.source, 0) + 1
+                )
 
-        print()
-        print("=" * 60)
-        print(f"Requested PDFs : {max_downloads}")
-        print(f"Downloaded PDFs: {len(downloaded)}")
-        print("Per-source breakdown:")
+            else:
+                logger.info(f"Failed all candidates: {paper.title[:60]}")
+
+        logger.info("=" * 60)
+        logger.info("DOWNLOAD SUMMARY")
+        logger.info("=" * 60)
+
+        logger.info(f"Ranked Papers      : {len(papers)}")
+        logger.info(f"Papers Checked     : {attempted}")
+        logger.info(f"Requested PDFs     : {max_downloads}")
+        logger.info(f"Downloaded PDFs    : {successful}")
+        logger.info(f"Success Rate       : {successful}/{attempted}")
+
+        if successful < max_downloads:
+            logger.warning(
+                f"Target not reached. Missing {max_downloads - successful} PDFs."
+            )
+
+        logger.info("=" * 60)
         for src, count in sorted(source_counts.items()):
-            print(f"  {src:<20}: {count}")
-        print("=" * 60)
+            logger.info(f"  {src:<20}: {count}")
+        logger.info("=" * 60)
 
         return downloaded

@@ -10,7 +10,7 @@ This information is later used by:
 """
 
 from dataclasses import dataclass
-
+from utils.logger import logger
 
 @dataclass
 class DomainResult:
@@ -167,8 +167,8 @@ if __name__ == "__main__":
 
         result = agent.detect(q)
 
-        print(q)
+        logger.info(q)
 
-        print(result)
+        logger.info(result)
 
-        print()
+        logger.info("")

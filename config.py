@@ -1,5 +1,6 @@
 import os
 from dotenv import load_dotenv
+from utils.logger import logger
 DOWNLOAD_TARGET = 20
 
 load_dotenv()
@@ -28,8 +29,8 @@ CHUNK_OVERLAP = 150
 
 # How many papers to fetch per query by default
 DEFAULT_MAX_PAPERS = 5
-# print("API Key starts with:", GEMINI_API_KEY[:8])
-print("Groq API Key starts with:", GROQ_API_KEY[:8])
+# logger.info("API Key starts with:", GEMINI_API_KEY[:8])
+logger.info(f"Groq API Key starts with: {GROQ_API_KEY[:8]}")
 # --------------------------------------------------
 # Development Settings
 # --------------------------------------------------

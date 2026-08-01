@@ -10,7 +10,7 @@ from agents.base import PaperResult
 from config import DEFAULT_MAX_PAPERS
 
 from typing import List
-
+from utils.logger import logger
 
 class SearchAgent:
 
@@ -47,24 +47,24 @@ if __name__ == "__main__":
 
     papers = agent.run("tachycardia")
 
-    print()
+    logger.info("")
 
-    print("=" * 80)
+    logger.info("=" * 80)
 
-    print("Retrieved Papers")
+    logger.info("Retrieved Papers")
 
-    print("=" * 80)
+    logger.info("=" * 80)
 
     for p in papers:
 
-        print()
+        logger.info("")
 
-        print("Title :", p.title)
+        logger.info("Title :", p.title)
 
-        print("Year :", p.published)
+        logger.info("Year :", p.published)
 
-        print("Source :", p.source)
+        logger.info("Source :", p.source)
 
-        print("Journal :", p.journal)
+        logger.info("Journal :", p.journal)
 
-        print("Citations :", p.citation_count)
+        logger.info("Citations :", p.citation_count)

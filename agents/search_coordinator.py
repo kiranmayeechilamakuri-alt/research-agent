@@ -5,31 +5,21 @@ Coordinates multiple literature search providers.
 
 Pipeline
 
-arXiv
-Semantic Scholar
-PubMed
-Europe PMC
-OpenAlex
-CORE
-Crossref
-
-↓
-
-Merge
-
-↓
-
-Deduplicate
-
-↓
-
+Query
+ ↓
+Domain Detection
+ ↓
+Provider Search
+ ↓
+Metadata Fusion
+ ↓
 AI Re-ranking
-
-↓
-
-Return Ranked Papers
+ ↓
+Return ALL Ranked Papers
 """
 
+import time
+from collections import defaultdict
 from typing import List
 
 from agents.base import PaperResult
@@ -37,19 +27,25 @@ from agents.base import PaperResult
 from agents.arxiv_client import ArxivSearchClient
 from agents.semantic_client import SemanticScholarClient
 from agents.pubmed_client import PubMedClient
-
-from agents.reranking_agent import ReRankingAgent
 from agents.openalex_client import OpenAlexClient
 from agents.core_client import COREClient
 from agents.crossref_client import CrossrefClient
 from agents.europepmc_client import EuropePMCClient
+
+from agents.reranking_agent import ReRankingAgent
 from agents.metadata_fusion_agent import MetadataFusionAgent
 from agents.domain_detection_agent import DomainDetectionAgent
-# from agents.enrichment_agent import EnrichmentAgent
+
+from utils.logger import logger
+
 
 class SearchCoordinator:
 
     def __init__(self):
+
+        ####################################################
+        # Search Providers
+        ####################################################
 
         self.providers = [
 
@@ -64,14 +60,65 @@ class SearchCoordinator:
             COREClient(),
 
             CrossrefClient(),
-            
+
             EuropePMCClient(),
 
         ]
 
+        ####################################################
+        # Processing Agents
+        ####################################################
+
         self.reranker = ReRankingAgent()
+
         self.fusion = MetadataFusionAgent()
+
         self.domain_detector = DomainDetectionAgent()
+
+    ############################################################
+    # Helper Functions
+    ############################################################
+
+    def _divider(self, title):
+
+        logger.info("")
+        logger.info("=" * 70)
+        logger.info(title)
+        logger.info("=" * 70)
+
+    def _provider_summary(self, stats):
+
+        self._divider("Provider Summary")
+
+        total = 0
+
+        for source, count in sorted(stats.items()):
+
+            total += count
+
+            logger.info(f"{source:<20} : {count}")
+
+        logger.info("-" * 70)
+
+        logger.info(f"{'TOTAL':<20} : {total}")
+
+    def _search_summary(
+        self,
+        query,
+        retrieved,
+        unique,
+        elapsed
+    ):
+
+        self._divider("SEARCH SUMMARY")
+
+        logger.info(f"Query              : {query}")
+        logger.info(f"Providers Used     : {len(self.providers)}")
+        logger.info(f"Papers Retrieved   : {retrieved}")
+        logger.info(f"Unique Papers      : {unique}")
+        logger.info(f"Search Time        : {elapsed:.2f} sec")
+
+        logger.info("=" * 70)
 
     ############################################################
 
@@ -81,40 +128,60 @@ class SearchCoordinator:
         max_results: int = 10
     ) -> List[PaperResult]:
 
+        pipeline_start = time.time()
+
         papers = []
-        
+
+        provider_stats = defaultdict(int)
+        ####################################################
+        # Search Query
+        ####################################################
+
+        self._divider("SEARCH QUERY")
+
+        logger.info(query)
+
         ####################################################
         # Detect Domain
         ####################################################
 
+        self._divider("DOMAIN DETECTION")
+
+        detect_start = time.time()
+
         domain = self.domain_detector.detect(query)
-        
-        
-        
-        
+
+        detect_time = time.time() - detect_start
+
+        logger.info(f"Domain      : {domain.domain}")
+        logger.info(f"Confidence  : {domain.confidence:.2f}")
+        logger.info(f"Time        : {detect_time:.2f} sec")
+
         ####################################################
-        # Domain-specific Provider Order
+        # Provider Allocation
         ####################################################
 
-        if domain.domain == "Biomedical":
+        DEFAULT_LIMIT = max(max_results * 4, 30)
 
-            # self.providers = [
+        if domain.confidence < 0.50:
 
-            #     PubMedClient(),
+            logger.warning(
+                "Low confidence domain detection."
+            )
 
-            #     EuropePMCClient(),
+            logger.warning(
+                "Using balanced provider allocation."
+            )
 
-            #     SemanticScholarClient(),
+            provider_limits = {
 
-            #     OpenAlexClient(),
+                provider.source_name: DEFAULT_LIMIT
 
-            #     COREClient(),
+                for provider in self.providers
 
-            #     CrossrefClient(),
+            }
 
-            #     ArxivSearchClient(),
-
-            # ]
+        elif domain.domain == "Biomedical":
 
             provider_limits = {
 
@@ -127,27 +194,8 @@ class SearchCoordinator:
                 "arXiv": 20,
 
             }
-            
-            
+
         elif domain.domain == "Computer Vision":
-
-            # self.providers = [
-
-            #     ArxivSearchClient(),
-
-            #     SemanticScholarClient(),
-
-            #     OpenAlexClient(),
-
-            #     COREClient(),
-
-            #     CrossrefClient(),
-
-            #     PubMedClient(),
-
-            #     EuropePMCClient(),
-
-            # ]
 
             provider_limits = {
 
@@ -160,28 +208,9 @@ class SearchCoordinator:
                 "Europe PMC": 10,
 
             }
-            
-            
+
         elif domain.domain == "IoT":
 
-            # self.providers = [
-
-            #     SemanticScholarClient(),
-
-            #     OpenAlexClient(),
-
-            #     COREClient(),
-
-            #     ArxivSearchClient(),
-
-            #     CrossrefClient(),
-
-            #     PubMedClient(),
-
-            #     EuropePMCClient(),
-
-            # ]
-            
             provider_limits = {
 
                 "Semantic Scholar": 70,
@@ -193,113 +222,72 @@ class SearchCoordinator:
                 "Europe PMC": 10,
 
             }
-            
-            
-
-        # elif domain.domain == "Blockchain":
-
-        #     self.providers = [
-
-        #         SemanticScholarClient(),
-
-        #         ArxivSearchClient(),
-
-        #         OpenAlexClient(),
-
-        #         COREClient(),
-
-        #         CrossrefClient(),
-
-        #         PubMedClient(),
-
-        #         EuropePMCClient(),
-
-        #     ]
 
         else:
 
-            # # Default order
-            # self.providers = [
-
-            #     ArxivSearchClient(),
-
-            #     SemanticScholarClient(),
-
-            #     PubMedClient(),
-
-            #     OpenAlexClient(),
-
-            #     COREClient(),
-
-            #     CrossrefClient(),
-
-            #     EuropePMCClient(),
-
-            # ]
-            
             provider_limits = {
 
-                provider.source_name: max_results * 4
+                provider.source_name: DEFAULT_LIMIT
 
                 for provider in self.providers
 
             }
 
-        print()
-        print("=" * 70)
-        print("Detected Domain")
-        print("=" * 70)
-        print(f"Domain     : {domain.domain}")
-        print(f"Confidence : {domain.confidence}")
+        ####################################################
+        # Provider Allocation Table
+        ####################################################
 
-        # Ask each provider for more papers than needed.
-        # Ranking will select the best ones.
-        # per_source = max(10, max_results * 2)
-        
-        # SEARCH_MULTIPLIER = 4
-
-        # per_source = max(
-        #     15,
-        #     max_results * SEARCH_MULTIPLIER
-        # )
-
-        print()
-        print("=" * 70)
-        print("Provider Order")
-        
-        print("=" * 70)
+        self._divider("PROVIDER ALLOCATION")
 
         for provider in self.providers:
 
-            print(
+            logger.info(
+
                 f"{provider.source_name:<20}"
 
                 f"{provider_limits.get(provider.source_name)}"
-            )
-        
-        print("=" * 70)
-        print("Searching Sources")
-        print("=" * 70)
 
-        for provider in self.providers:
+            )
+
+        ####################################################
+        # Search Providers
+        ####################################################
+
+        self._divider("SEARCHING SOURCES")
+
+        total_providers = len(self.providers)
+
+        for index, provider in enumerate(
+
+            self.providers,
+
+            start=1
+
+        ):
+
+            limit = provider_limits.get(
+
+                provider.source_name,
+
+                DEFAULT_LIMIT
+
+            )
+
+            logger.info("")
+            logger.info("-" * 60)
+            logger.info(
+
+                f"[{index}/{total_providers}] "
+
+                f"{provider.source_name}"
+
+            )
+
+            logger.info(f"Requested : {limit}")
+
+            provider_start = time.time()
 
             try:
-
-                print(f"\nSearching {provider.source_name}...")
-                print(f"Provider: {provider.source_name}")
-
-                # results = provider.search(
-                #     query,
-                #     per_source
-                # )
-
-                limit = provider_limits.get(
-
-                    provider.source_name,
-
-                    max_results * 4
-
-                )
 
                 results = provider.search(
 
@@ -308,100 +296,222 @@ class SearchCoordinator:
                     limit
 
                 )
-                
-                
-                
-                print(f"Retrieved {len(results)} papers")
+
+                elapsed = time.time() - provider_start
 
                 papers.extend(results)
 
-            except Exception as e:
+                provider_stats[provider.source_name] = len(results)
 
-                # print(f"{provider.source_name} failed")
+                logger.info(
 
-                # print(e)
+                    f"Retrieved : {len(results)}"
 
-                print()
+                )
 
-                print("=" * 60)
+                logger.info(
 
-                print(f"{provider.source_name} FAILED")
+                    f"Elapsed   : {elapsed:.2f} sec"
 
-                print(type(e).__name__)
+                )
 
-                print(e)
+            except Exception:
 
-                print("=" * 60)
-                
+                logger.exception(
+
+                    f"{provider.source_name} FAILED"
+
+                )
+
                 continue
-                        
+
         ####################################################
-        # Deduplicate
+        # Retrieval Summary
         ####################################################
 
-        papers = self.fusion.fuse(
-            papers
+        self._divider("RETRIEVAL SUMMARY")
+
+        total_retrieved = sum(
+
+            provider_stats.values()
+
         )
+
+        for provider, count in sorted(
+
+            provider_stats.items()
+
+        ):
+
+            logger.info(
+
+                f"{provider:<20}: {count}"
+
+            )
+
+        logger.info("-" * 70)
+
+        logger.info(
+
+            f"{'TOTAL RETRIEVED':<20}: {total_retrieved}"
+
+        )
+        ####################################################
+        # Metadata Fusion
+        ####################################################
+
+        self._divider("METADATA FUSION")
+
+        retrieved_before_fusion = len(papers)
+
+        fusion_start = time.time()
+
+        papers = self.fusion.fuse(papers)
+
+        fusion_time = time.time() - fusion_start
+
+        duplicates_removed = retrieved_before_fusion - len(papers)
+
+        logger.info(f"Retrieved Papers   : {retrieved_before_fusion}")
+        logger.info(f"Unique Papers      : {len(papers)}")
+        logger.info(f"Duplicates Removed : {duplicates_removed}")
+        logger.info(f"Fusion Time        : {fusion_time:.2f} sec")
 
         ####################################################
         # Provider Summary
         ####################################################
 
-        print()
-
-        print("=" * 70)
-        print("Provider Summary")
-        print("=" * 70)
-
-        stats = {}
+        stats = defaultdict(int)
 
         for paper in papers:
 
-            stats[paper.source] = (
+            stats[paper.source] += 1
 
-                stats.get(
-                    paper.source,
-                    0
-                ) + 1
+        self._provider_summary(stats)
+
+        ####################################################
+        # AI Re-ranking
+        ####################################################
+
+        self._divider("AI RE-RANKING")
+
+        ranking_start = time.time()
+
+        papers = self.reranker.rank(
+
+            papers,
+
+            query
+
+        )
+
+        ranking_time = time.time() - ranking_start
+
+        logger.info(f"Ranking Time : {ranking_time:.2f} sec")
+
+        ####################################################
+        # Dataset Statistics
+        ####################################################
+
+        self._divider("DATASET STATISTICS")
+
+        citation_sum = 0
+
+        citation_count = 0
+
+        years = []
+
+        metadata_scores = []
+
+        for paper in papers:
+
+            ################################################
+            # Citations
+            ################################################
+
+            if paper.citation_count:
+
+                citation_sum += paper.citation_count
+
+                citation_count += 1
+
+            ################################################
+            # Year
+            ################################################
+
+            try:
+
+                years.append(
+
+                    int(str(paper.published)[:4])
+
+                )
+
+            except:
+
+                pass
+
+            ################################################
+            # Metadata Score
+            ################################################
+
+            if hasattr(
+
+                paper,
+
+                "metadata_score"
+
+            ):
+
+                metadata_scores.append(
+
+                    paper.metadata_score
+
+                )
+
+        if citation_count:
+
+            logger.info(
+
+                f"Average Citations : {citation_sum/citation_count:.2f}"
 
             )
 
-        total = 0
+        if years:
 
-        for source, count in sorted(stats.items()):
+            logger.info(
 
-            total += count
+                f"Average Year      : {sum(years)/len(years):.1f}"
 
-            print(f"{source:<20} : {count}")
+            )
 
-        print("-" * 70)
+            logger.info(
 
-        print(f"{'TOTAL':<20} : {total}")
+                f"Newest Paper      : {max(years)}"
+
+            )
+
+            logger.info(
+
+                f"Oldest Paper      : {min(years)}"
+
+            )
+
+        if metadata_scores:
+
+            logger.info(
+
+                f"Average Metadata  : "
+
+                f"{sum(metadata_scores)/len(metadata_scores):.2f}/5"
+
+            )
+
         ####################################################
-        # Re-Rank
+        # Top Ranked Papers
         ####################################################
 
-        print()
-        print("=" * 70)
-        print("Re-ranking Papers")
-        print("=" * 70)
-
-        papers = self.reranker.rank(
-            papers,
-            query
-        )
-
-         
-
-        
-        
-        ####################################################
-        # Top Ranked
-        ####################################################
-
-        print()
-        print("Top Ranked Papers")
-        print()
+        self._divider("TOP RANKED PAPERS")
 
         for i, paper in enumerate(
 
@@ -411,7 +521,7 @@ class SearchCoordinator:
 
         ):
 
-            print(
+            logger.info(
 
                 f"{i:02d}. "
 
@@ -427,57 +537,114 @@ class SearchCoordinator:
 
             )
 
-        return papers[:max_results]
+        ####################################################
+        # Search Summary
+        ####################################################
 
-    
-        
+        pipeline_time = time.time() - pipeline_start
 
+        self._search_summary(
+
+            query=query,
+
+            retrieved=retrieved_before_fusion,
+
+            unique=len(papers),
+
+            elapsed=pipeline_time
+
+        )
+        ####################################################
+        # Return ALL Ranked Papers
+        ####################################################
+
+        self._divider("RETURNING RANKED PAPERS")
+
+        logger.info(
+
+            f"Total Ranked Papers : {len(papers)}"
+
+        )
+
+        logger.info(
+
+            f"Requested Top Papers: {max_results}"
+
+        )
+
+        logger.info(
+
+            "Returning COMPLETE ranked list to downstream pipeline."
+
+        )
+
+        ####################################################
+        # End Search Timer
+        ####################################################
+
+        total_time = time.time() - pipeline_start
+
+        logger.info("")
+        logger.info("=" * 70)
+        logger.info("SEARCH PIPELINE COMPLETED")
+        logger.info("=" * 70)
+        logger.info(f"Total Pipeline Time : {total_time:.2f} sec")
+        logger.info("=" * 70)
+
+        return papers
+
+
+############################################################
+# Test
 ############################################################
 
 if __name__ == "__main__":
 
     coordinator = SearchCoordinator()
 
+    TEST_QUERY = "tachycardia"
+
+    logger.info("")
+    logger.info("=" * 80)
+    logger.info("SEARCH COORDINATOR TEST")
+    logger.info("=" * 80)
+    logger.info(f"Query : {TEST_QUERY}")
+    logger.info("=" * 80)
+
     papers = coordinator.search(
 
-        "tachycardia",
+        TEST_QUERY,
 
         max_results=10
 
     )
 
-    print()
-
-    print("=" * 80)
-
-    print("FINAL RESULTS")
-
-    print("=" * 80)
+    logger.info("")
+    logger.info("=" * 80)
+    logger.info("FINAL RESULTS")
+    logger.info("=" * 80)
 
     for i, paper in enumerate(
 
-        papers,
+        papers[:10],
 
         start=1
 
     ):
 
-        print()
+        logger.info("")
 
-        print(f"{i}")
+        logger.info(f"Rank        : {i}")
+        logger.info(f"Score       : {paper.score:.2f}")
+        logger.info(f"Title       : {paper.title}")
+        logger.info(f"Source      : {paper.source}")
+        logger.info(f"Year        : {paper.published}")
+        logger.info(f"Journal     : {paper.journal}")
+        logger.info(f"Citations   : {paper.citation_count}")
+        logger.info(f"DOI         : {paper.doi}")
+        logger.info(f"PDF         : {paper.pdf_url}")
 
-        print("Score      :", paper.score)
-
-        print("Title      :", paper.title)
-
-        print("Source     :", paper.source)
-
-        print("Year       :", paper.published)
-
-        print("Journal    :", paper.journal)
-
-        print("Citations  :", paper.citation_count)
-
-        print("DOI        :", paper.doi)
-
-        print("PDF        :", paper.pdf_url)
+    logger.info("")
+    logger.info("=" * 80)
+    logger.info(f"Returned {len(papers)} ranked papers.")
+    logger.info("=" * 80)

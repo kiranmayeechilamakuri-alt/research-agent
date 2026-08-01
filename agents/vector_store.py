@@ -4,7 +4,7 @@ from chromadb.utils import embedding_functions
 
 from config import VECTORDB_DIR
 from agents.pdf_parser import Chunk
-
+from utils.logger import logger
 
 class VectorStore:
 
@@ -30,11 +30,11 @@ class VectorStore:
 
             self.client.delete_collection(self.COLLECTION_NAME)
 
-            print("Previous Chroma collection deleted.")
+            logger.info("Previous Chroma collection deleted.")
 
         except Exception:
 
-            print("No previous collection found.")
+            logger.info("No previous collection found.")
 
         self.collection = self.client.get_or_create_collection(
             name=self.COLLECTION_NAME,

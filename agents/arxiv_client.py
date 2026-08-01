@@ -10,6 +10,7 @@ import arxiv
 
 from config import PDF_DIR
 from agents.base import BaseSearchClient, PaperResult
+from utils.logger import logger
 
 
 class ArxivSearchClient(BaseSearchClient):
@@ -57,15 +58,14 @@ class ArxivSearchClient(BaseSearchClient):
 
             )
             
-            print("=" * 80)
-            print("Entry ID :", r.entry_id)
-            print("Short ID :", r.get_short_id())
-            
-            print("ARXIV CLIENT")
-            print("Paper ID :", paper.paper_id)
-            print("PDF URL  :", paper.pdf_url)
-            print("=" * 80)
-            print("Generated PDF URL:", paper.pdf_url)
+            logger.info("=" * 80)
+            logger.info(f"Entry ID : {r.entry_id}")
+            logger.info(f"Short ID : {r.get_short_id()}")
+
+            logger.info(f"Paper ID : {paper.paper_id}")
+            logger.info(f"PDF URL  : {paper.pdf_url}")
+
+            logger.info(f"Generated PDF URL : {paper.pdf_url}")
 
             # self.download_pdf(paper)
 
@@ -83,10 +83,10 @@ class ArxivSearchClient(BaseSearchClient):
 
         filepath = os.path.join(PDF_DIR, filename)
         
-        print("\n" + "=" * 80)
-        print("Paper ID :", paper.paper_id)
-        print("PDF URL  :", paper.pdf_url)
-        print("=" * 80)
+        logger.info("\n" + "=" * 80)
+        logger.info("Paper ID :", paper.paper_id)
+        logger.info("PDF URL  :", paper.pdf_url)
+        logger.info("=" * 80)
 
         if not os.path.exists(filepath):
 

@@ -12,7 +12,7 @@ from openai import OpenAI
 from config import GROQ_API_KEY, GROQ_MODEL
 from agents.vector_store import VectorStore
 from agents.evidence_analyzer import EvidenceAnalyzer
-
+from utils.logger import logger
 
 SYSTEM_PROMPT = """
 You are a research synthesis assistant.
@@ -110,28 +110,28 @@ class RAGAgent:
         # ------------------------------------------
 
         analysis = self.analyzer.analyze(hits)
-        print("\n========== Evidence Analysis ==========")
-        print(f"Confidence Score   : {analysis.confidence_score}")
-        print(f"Confidence Level   : {analysis.confidence_level}")
-        print(f"Allow Answer       : {analysis.allow_answer}")
-        print(f"Retrieved Chunks   : {analysis.retrieved_chunks}")
-        print(f"Unique Papers      : {analysis.unique_papers}")
-        print(f"Average Similarity : {analysis.average_similarity}")
-        print(f"Maximum Similarity : {analysis.maximum_similarity}")
-        print(f"Reason             : {analysis.reason}")
-        print("=======================================\n")
+        logger.info("\n========== Evidence Analysis ==========")
+        logger.info(f"Confidence Score   : {analysis.confidence_score}")
+        logger.info(f"Confidence Level   : {analysis.confidence_level}")
+        logger.info(f"Allow Answer       : {analysis.allow_answer}")
+        logger.info(f"Retrieved Chunks   : {analysis.retrieved_chunks}")
+        logger.info(f"Unique Papers      : {analysis.unique_papers}")
+        logger.info(f"Average Similarity : {analysis.average_similarity}")
+        logger.info(f"Maximum Similarity : {analysis.maximum_similarity}")
+        logger.info(f"Reason             : {analysis.reason}")
+        logger.info("=======================================\n")
         
-        print("\nRetrieved Documents\n")
+        logger.info("\nRetrieved Documents\n")
 
         for i, hit in enumerate(hits, start=1):
 
-            print("=" * 70)
+            logger.info("=" * 70)
 
-            print(i)
+            logger.info(i)
 
-            print(hit["metadata"]["paper_title"])
+            logger.info(hit["metadata"]["paper_title"])
 
-            print(hit["distance"])
+            logger.info(hit["distance"])
 
         papers = sorted(
 
@@ -270,10 +270,10 @@ if __name__ == "__main__":
         "What are the main challenges in multi-agent LLM coordination?"
     )
 
-    print(result["answer"])
+    logger.info(result["answer"])
 
-    print("\nSources")
+    logger.info("\nSources")
 
     for p in result["sources"]:
 
-        print("-", p)
+        logger.info("-", p)

@@ -21,6 +21,7 @@ from typing import List, Optional
 
 from config import PDF_DIR
 from agents.base import PaperResult
+from utils.logger import logger
 
 UNPAYWALL_EMAIL = os.getenv("UNPAYWALL_EMAIL", "research-assistant@example.com")
 
@@ -162,11 +163,11 @@ class PDFDownloadAgent:
     def _try_download(self, paper: PaperResult, filepath: str) -> bool:
         urls = self._candidate_urls(paper)  # NEW: computed once, reused below
 
-        print()
-        print(f"Candidate URLs for: {paper.title[:60]}")
+        logger.info("")
+        logger.info(f"Candidate URLs for: {paper.title[:60]}")
 
         for u in urls:
-            print("   ", u)
+            logger.info("   ", u)
 
         for url in urls:  # NEW: reuses the list computed above instead of
                            # re-calling _candidate_urls() a second time
@@ -196,13 +197,13 @@ class PDFDownloadAgent:
                     return True
 
                 content_type = response.headers.get("Content-Type", "")
-                print(f"  [SKIP] {url[:70]} -> not a PDF "
+                logger.info(f"  [SKIP] {url[:70]} -> not a PDF "
                       f"(Content-Type: {content_type}, "
                       f"signature check failed)")
                 continue
 
             except Exception as e:
-                print(f"  [FAILED] {url[:70]} -> {e}")
+                logger.info(f"  [FAILED] {url[:70]} -> {e}")
                 continue
 
         return False
@@ -233,7 +234,7 @@ class PDFDownloadAgent:
                 continue
 
             if not paper.pdf_url and not getattr(paper, "doi", None) and not getattr(paper, "pmcid", None):
-                print(f"[SKIP] {paper.title[:60]} (no PDF URL, DOI, or PMCID)")
+                logger.info(f"[SKIP] {paper.title[:60]} (no PDF URL, DOI, or PMCID)")
                 continue
 
             safe_name = paper.paper_id.replace("/", "_").replace(":", "_")
@@ -245,7 +246,7 @@ class PDFDownloadAgent:
                 source_counts[paper.source] = source_counts.get(paper.source, 0) + 1
                 continue
 
-            print(f"Downloading {paper.source}: {paper.title[:60]}")
+            logger.info(f"Downloading {paper.source}: {paper.title[:60]}")
             success = self._try_download(paper, filepath)
 
             if success:
@@ -253,15 +254,15 @@ class PDFDownloadAgent:
                 downloaded.append(paper)
                 source_counts[paper.source] = source_counts.get(paper.source, 0) + 1
             else:
-                print(f"Failed all candidates: {paper.title[:60]}")
+                logger.info(f"Failed all candidates: {paper.title[:60]}")
 
-        print()
-        print("=" * 60)
-        print(f"Requested PDFs : {max_downloads}")
-        print(f"Downloaded PDFs: {len(downloaded)}")
-        print("Per-source breakdown:")
+        logger.info("")
+        logger.info("=" * 60)
+        logger.info(f"Requested PDFs : {max_downloads}")
+        logger.info(f"Downloaded PDFs: {len(downloaded)}")
+        logger.info("Per-source breakdown:")
         for src, count in sorted(source_counts.items()):
-            print(f"  {src:<20}: {count}")
-        print("=" * 60)
+            logger.info(f"  {src:<20}: {count}")
+        logger.info("=" * 60)
 
         return downloaded

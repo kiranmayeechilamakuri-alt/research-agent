@@ -9,7 +9,7 @@ from openai import OpenAI
 
 from config import GROQ_API_KEY, GROQ_MODEL
 from agents.vector_store import VectorStore
-
+from utils.logger import logger
 
 SYSTEM_PROMPT = """
 You are an expert scientific researcher.
@@ -195,12 +195,12 @@ if __name__ == "__main__":
 
     result = agent.analyze(topic)
 
-    print("=" * 80)
+    logger.info("=" * 80)
 
-    print(result["analysis"])
+    logger.info(result["analysis"])
 
-    print("\n\nPAPERS USED\n")
+    logger.info("\n\nPAPERS USED\n")
 
     for paper in result["sources"]:
 
-        print("-", paper)
+        logger.info("-", paper)

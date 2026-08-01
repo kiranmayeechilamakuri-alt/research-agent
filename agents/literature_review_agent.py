@@ -17,6 +17,7 @@ from config import GROQ_API_KEY, GROQ_MODEL
 
 # from config import GEMINI_API_KEY, GEMINI_MODEL
 from agents.vector_store import VectorStore
+from utils.logger import logger
 
 SYSTEM_PROMPT = """
 You are an expert scientific literature reviewer.
@@ -120,7 +121,7 @@ Retrieved Literature:
 {context}
 """
 
-        print("USING GROQ LITERATURE REVIEW", flush=True)
+        logger.info("USING GROQ LITERATURE REVIEW")
         response = self.client.chat.completions.create(
             model=self.model,
             messages=[
@@ -161,10 +162,10 @@ if __name__ == "__main__":
 
     result = agent.generate_review(topic)
 
-    print("=" * 80)
-    print(result["review"])
+    logger.info("=" * 80)
+    logger.info(result["review"])
 
-    print("\n\nPAPERS USED\n")
+    logger.info("\n\nPAPERS USED\n")
 
     for p in result["sources"]:
-        print("-", p)
+        logger.info("-", p)

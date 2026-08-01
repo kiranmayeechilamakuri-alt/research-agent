@@ -10,7 +10,7 @@ from agents.base import (
     BaseSearchClient,
     PaperResult
 )
-
+from utils.logger import logger
 
 class EuropePMCClient(BaseSearchClient):
 
@@ -107,12 +107,12 @@ class EuropePMCClient(BaseSearchClient):
 
                 # if DEBUG:
 
-                print()
+                logger.info("")
 
-                print(item.get("title", "")[:80])
-                print("PMCID :", pmcid)
-                print("DOI   :", doi)
-                print("PDF   :", pdf_url)
+                logger.info(item.get("title", "")[:80])
+                logger.info("PMCID :", pmcid)
+                logger.info("DOI   :", doi)
+                logger.info("PDF   :", pdf_url)
 
                 ##########################################
                 # Paper
@@ -158,7 +158,7 @@ class EuropePMCClient(BaseSearchClient):
 
             except Exception as e:
 
-                print(
+                logger.info(
                     "EuropePMC skipped one paper:",
                     e
                 )

@@ -15,7 +15,7 @@ Later versions:
 """
 
 from typing import List
-
+from utils.logger import logger
 
 class QueryExpansionAgent:
 
@@ -120,6 +120,6 @@ if __name__ == "__main__":
 
         query = input("\nEnter Query : ")
 
-        print()
+        logger.info("")
 
-        print(agent.expand(query))
+        logger.info(agent.expand(query))

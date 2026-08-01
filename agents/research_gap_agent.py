@@ -13,7 +13,7 @@ Analyzes the Cross-Paper Reasoning report and identifies:
 from openai import OpenAI
 
 from config import GROQ_API_KEY, GROQ_MODEL
-
+from utils.logger import logger
 
 SYSTEM_PROMPT = """
 You are an experienced scientific researcher.
@@ -143,4 +143,4 @@ There is little work on healthcare applications.
         sample_analysis
     )
 
-    print(report)
+    logger.info(report)

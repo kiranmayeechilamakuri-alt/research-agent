@@ -14,6 +14,7 @@ from agents.base import (
     BaseSearchClient,
     PaperResult
 )
+from utils.logger import logger
 
 
 class OpenAlexClient(BaseSearchClient):
@@ -170,23 +171,23 @@ class OpenAlexClient(BaseSearchClient):
 
                 if DEBUG:
 
-                    print("\n--------------------------")
+                    logger.info("\n--------------------------")
 
-                    print(
+                    logger.info(
                         item.get(
                             "display_name",
                             ""
                         )
                     )
 
-                    print(
+                    logger.info(
                         "PDF:",
                         pdf_url
                     )
 
-                    print("PMCID:", pmcid)
+                    logger.info("PMCID:", pmcid)
 
-                    print("--------------------------")
+                    logger.info("--------------------------")
 
                 ##########################################
                 # Paper
@@ -244,7 +245,7 @@ class OpenAlexClient(BaseSearchClient):
 
             except Exception as e:
 
-                print(
+                logger.info(
                     "OpenAlex skipped one paper:",
                     e
                 )

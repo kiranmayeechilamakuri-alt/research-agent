@@ -10,6 +10,7 @@ from agents.base import (
     BaseSearchClient,
     PaperResult
 )
+from utils.logger import logger
 
 Entrez.email = "your_email@example.com"
 
@@ -130,11 +131,11 @@ class PubMedClient(BaseSearchClient):
                         f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/pdf/"
                     )
 
-                print()
-                print(title[:70])
-                print("PMCID :", pmcid)
-                print("DOI   :", doi)
-                print("PDF   :", pdf_url)
+                logger.info("")
+                logger.info(title[:70])
+                logger.info("PMCID :", pmcid)
+                logger.info("DOI   :", doi)
+                logger.info("PDF   :", pdf_url)
 
 
 

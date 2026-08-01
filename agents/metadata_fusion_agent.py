@@ -19,7 +19,7 @@ from difflib import SequenceMatcher
 from typing import List
 
 from agents.base import PaperResult
-
+from utils.logger import logger
 
 class MetadataFusionAgent:
 
@@ -333,27 +333,27 @@ class MetadataFusionAgent:
 
         ########################################################
 
-        print()
+        logger.info("")
 
-        print("=" * 60)
+        logger.info("=" * 60)
 
-        print("Metadata Fusion")
+        logger.info("Metadata Fusion")
 
-        print("=" * 60)
+        logger.info("=" * 60)
 
-        print(
+        logger.info(
 
             f"Input Papers : {len(papers)}"
 
         )
 
-        print(
+        logger.info(
 
             f"Merged Papers: {len(merged)}"
 
         )
 
-        print(
+        logger.info(
 
             f"Duplicates Removed: "
 
@@ -361,7 +361,7 @@ class MetadataFusionAgent:
 
         )
 
-        print("=" * 60)
+        logger.info("=" * 60)
 
         return list(
 

@@ -16,7 +16,7 @@ from typing import List
 import requests
 
 from agents.base import PaperResult
-
+from utils.logger import logger
 
 class PDFValidationAgent:
 
@@ -33,10 +33,10 @@ class PDFValidationAgent:
 
         valid = []
 
-        print()
-        print("=" * 60)
-        print("Validating PDF URLs")
-        print("=" * 60)
+        logger.info("")
+        logger.info("=" * 60)
+        logger.info("Validating PDF URLs")
+        logger.info("=" * 60)
 
         for paper in papers:
 
@@ -92,7 +92,7 @@ class PDFValidationAgent:
 
                             valid.append(paper)
 
-                            print(
+                            logger.info(
 
                                 f"[OK]   {paper.title[:70]}"
 
@@ -100,7 +100,7 @@ class PDFValidationAgent:
 
                         else:
 
-                            print(
+                            logger.info(
 
                                 f"[SKIP] {paper.title[:70]} "
 
@@ -110,7 +110,7 @@ class PDFValidationAgent:
 
                     else:
 
-                        print(
+                        logger.info(
 
                             f"[SKIP] {paper.title[:70]} "
 
@@ -125,13 +125,13 @@ class PDFValidationAgent:
                     # Retry only once
                     if attempt == 1:
 
-                        print(
+                        logger.info(
 
                             f"[FAIL] {paper.title[:70]}"
 
                         )
 
-                        print(
+                        logger.info(
 
                             type(e).__name__,
 
@@ -145,11 +145,11 @@ class PDFValidationAgent:
 
                         response.close()
 
-        print()
-        print("=" * 60)
-        print(f"Total Papers : {len(papers)}")
-        print(f"Valid PDFs   : {len(valid)}")
-        print(f"Skipped      : {len(papers) - len(valid)}")
-        print("=" * 60)
+        logger.info("")
+        logger.info("=" * 60)
+        logger.info(f"Total Papers : {len(papers)}")
+        logger.info(f"Valid PDFs   : {len(valid)}")
+        logger.info(f"Skipped      : {len(papers) - len(valid)}")
+        logger.info("=" * 60)
 
         return valid

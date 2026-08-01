@@ -10,7 +10,7 @@ from typing import List
 import fitz  # PyMuPDF
 
 from config import CHUNK_SIZE, CHUNK_OVERLAP
-
+from utils.logger import logger
 
 @dataclass
 class Chunk:
@@ -84,6 +84,6 @@ if __name__ == "__main__":
         chunks = agent.parse(pdf_path=path,paper_id="test",paper_title="Test Paper",authors=["Test Author"],
         published="2025",
         summary="Test Summary")
-        print(f"Extracted {len(chunks)} chunks")
+        logger.info(f"Extracted {len(chunks)} chunks")
         if chunks:
-            print(chunks[0].text[:300])
+            logger.info(chunks[0].text[:300])

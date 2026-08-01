@@ -1,0 +1,939 @@
+2026-08-01 21:58:50 | INFO     | Groq API Key starts with: gsk_XCo0
+2026-08-01 21:58:57 | INFO     | 
+2026-08-01 21:58:57 | INFO     | ======================================================================
+2026-08-01 21:58:57 | INFO     | Detected Domain
+2026-08-01 21:58:57 | INFO     | ======================================================================
+2026-08-01 21:58:57 | INFO     | Domain     : Biomedical
+2026-08-01 21:58:57 | INFO     | Confidence : 0.12
+2026-08-01 21:58:57 | INFO     | 
+2026-08-01 21:58:57 | INFO     | ======================================================================
+2026-08-01 21:58:57 | INFO     | Provider Order
+2026-08-01 21:58:57 | INFO     | ======================================================================
+2026-08-01 21:58:57 | INFO     | arXiv               20
+2026-08-01 21:58:57 | INFO     | Semantic Scholar    60
+2026-08-01 21:58:57 | INFO     | PubMed              80
+2026-08-01 21:58:57 | INFO     | OpenAlex            50
+2026-08-01 21:58:57 | INFO     | CORE                40
+2026-08-01 21:58:57 | INFO     | Crossref            30
+2026-08-01 21:58:57 | INFO     | Europe PMC          70
+2026-08-01 21:58:57 | INFO     | ======================================================================
+2026-08-01 21:58:57 | INFO     | Searching Sources
+2026-08-01 21:58:57 | INFO     | ======================================================================
+2026-08-01 21:58:57 | INFO     | 
+Searching arXiv...
+2026-08-01 21:58:57 | INFO     | Provider: arXiv
+2026-08-01 21:58:59 | INFO     | ================================================================================
+2026-08-01 21:58:59 | INFO     | ARXIV CLIENT
+2026-08-01 21:58:59 | INFO     | ================================================================================
+2026-08-01 21:58:59 | INFO     | ================================================================================
+2026-08-01 21:58:59 | INFO     | ARXIV CLIENT
+2026-08-01 21:58:59 | INFO     | ================================================================================
+2026-08-01 21:58:59 | INFO     | ================================================================================
+2026-08-01 21:58:59 | INFO     | ARXIV CLIENT
+2026-08-01 21:58:59 | INFO     | ================================================================================
+2026-08-01 21:58:59 | INFO     | ================================================================================
+2026-08-01 21:58:59 | INFO     | ARXIV CLIENT
+2026-08-01 21:58:59 | INFO     | ================================================================================
+2026-08-01 21:58:59 | INFO     | ================================================================================
+2026-08-01 21:58:59 | INFO     | ARXIV CLIENT
+2026-08-01 21:58:59 | INFO     | ================================================================================
+2026-08-01 21:58:59 | INFO     | ================================================================================
+2026-08-01 21:58:59 | INFO     | ARXIV CLIENT
+2026-08-01 21:58:59 | INFO     | ================================================================================
+2026-08-01 21:58:59 | INFO     | ================================================================================
+2026-08-01 21:58:59 | INFO     | ARXIV CLIENT
+2026-08-01 21:58:59 | INFO     | ================================================================================
+2026-08-01 21:58:59 | INFO     | ================================================================================
+2026-08-01 21:58:59 | INFO     | ARXIV CLIENT
+2026-08-01 21:58:59 | INFO     | ================================================================================
+2026-08-01 21:58:59 | INFO     | ================================================================================
+2026-08-01 21:58:59 | INFO     | ARXIV CLIENT
+2026-08-01 21:59:00 | INFO     | ================================================================================
+2026-08-01 21:59:00 | INFO     | ================================================================================
+2026-08-01 21:59:00 | INFO     | ARXIV CLIENT
+2026-08-01 21:59:00 | INFO     | ================================================================================
+2026-08-01 21:59:00 | INFO     | ================================================================================
+2026-08-01 21:59:00 | INFO     | ARXIV CLIENT
+2026-08-01 21:59:00 | INFO     | ================================================================================
+2026-08-01 21:59:00 | INFO     | ================================================================================
+2026-08-01 21:59:00 | INFO     | ARXIV CLIENT
+2026-08-01 21:59:00 | INFO     | ================================================================================
+2026-08-01 21:59:00 | INFO     | ================================================================================
+2026-08-01 21:59:00 | INFO     | ARXIV CLIENT
+2026-08-01 21:59:00 | INFO     | ================================================================================
+2026-08-01 21:59:00 | INFO     | ================================================================================
+2026-08-01 21:59:00 | INFO     | ARXIV CLIENT
+2026-08-01 21:59:00 | INFO     | ================================================================================
+2026-08-01 21:59:00 | INFO     | ================================================================================
+2026-08-01 21:59:00 | INFO     | ARXIV CLIENT
+2026-08-01 21:59:00 | INFO     | ================================================================================
+2026-08-01 21:59:00 | INFO     | ================================================================================
+2026-08-01 21:59:00 | INFO     | ARXIV CLIENT
+2026-08-01 21:59:00 | INFO     | ================================================================================
+2026-08-01 21:59:00 | INFO     | ================================================================================
+2026-08-01 21:59:00 | INFO     | ARXIV CLIENT
+2026-08-01 21:59:00 | INFO     | ================================================================================
+2026-08-01 21:59:00 | INFO     | ================================================================================
+2026-08-01 21:59:00 | INFO     | ARXIV CLIENT
+2026-08-01 21:59:00 | INFO     | ================================================================================
+2026-08-01 21:59:00 | INFO     | ================================================================================
+2026-08-01 21:59:00 | INFO     | ARXIV CLIENT
+2026-08-01 21:59:00 | INFO     | ================================================================================
+2026-08-01 21:59:00 | INFO     | ================================================================================
+2026-08-01 21:59:00 | INFO     | ARXIV CLIENT
+2026-08-01 21:59:00 | INFO     | ================================================================================
+2026-08-01 21:59:00 | INFO     | Retrieved 20 papers
+2026-08-01 21:59:00 | INFO     | 
+Searching Semantic Scholar...
+2026-08-01 21:59:00 | INFO     | Provider: Semantic Scholar
+2026-08-01 21:59:22 | INFO     | 
+2026-08-01 21:59:22 | INFO     | ============================================================
+2026-08-01 21:59:22 | INFO     | Semantic Scholar FAILED
+2026-08-01 21:59:22 | INFO     | HTTPError
+2026-08-01 21:59:22 | INFO     | 500 Server Error: Internal Server Error for url: https://api.semanticscholar.org/graph/v1/paper/search?query=oral+cancer&limit=60&fields=paperId%2Ctitle%2Cauthors%2Cabstract%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2Curl%2CcitationCount%2CopenAccessPdf
+2026-08-01 21:59:22 | INFO     | ============================================================
+2026-08-01 21:59:22 | INFO     | 
+Searching PubMed...
+2026-08-01 21:59:22 | INFO     | Provider: PubMed
+2026-08-01 21:59:32 | INFO     | 
+2026-08-01 21:59:32 | INFO     | Risk-Stratified versus Cytology-Based Triage of Non-HPV 16/18-Positive
+2026-08-01 21:59:32 | INFO     | 
+2026-08-01 21:59:32 | INFO     | Establishing diagnostic thresholds for adult ADHD screening in taxi dr
+2026-08-01 21:59:32 | INFO     | 
+2026-08-01 21:59:32 | INFO     | Adipose Tissue Browning in MASLD and Its Molecular Mechanisms and Meta
+2026-08-01 21:59:32 | INFO     | 
+2026-08-01 21:59:32 | INFO     | Prevalence of cervical human papillomavirus infections and cytological
+2026-08-01 21:59:32 | INFO     | 
+2026-08-01 21:59:32 | INFO     | Artificial intelligence tools for the assessment and management of dys
+2026-08-01 21:59:32 | INFO     | 
+2026-08-01 21:59:32 | INFO     | Bioactive Orthodontic Adhesive for Clear-Aligner Attachments: Antibact
+2026-08-01 21:59:32 | INFO     | 
+2026-08-01 21:59:32 | INFO     | Clinical pharmacokinetics of afatinib: A systematic review.
+2026-08-01 21:59:32 | INFO     | 
+2026-08-01 21:59:32 | INFO     | A novel neoadjuvant immunotherapy confers improved overall survival in
+2026-08-01 21:59:32 | INFO     | 
+2026-08-01 21:59:32 | INFO     | Associations of the bioimpedance-derived phase angle with early and ad
+2026-08-01 21:59:32 | INFO     | 
+2026-08-01 21:59:32 | INFO     | Efficacy of Oral Melatonin Versus Oral Olanzapine in Improving Sleep i
+2026-08-01 21:59:32 | INFO     | 
+2026-08-01 21:59:32 | INFO     | Feiwei Heji Enhances Antitumor Immunity by MLL4-Dependent Regulation o
+2026-08-01 21:59:32 | INFO     | 
+2026-08-01 21:59:32 | INFO     | Oral Health and Risk of Liver Cancer: Evidence from Pooled and Meta-An
+2026-08-01 21:59:32 | INFO     | 
+2026-08-01 21:59:32 | INFO     | Comparison of existing polypharmacy measures to a measure incorporatin
+2026-08-01 21:59:32 | INFO     | 
+2026-08-01 21:59:32 | INFO     | Multimodal Management of Pain in Oral Squamous Cell Carcinoma: A Mecha
+2026-08-01 21:59:32 | INFO     | 
+2026-08-01 21:59:32 | INFO     | Early-Stage Oral Squamous Cell Carcinoma in Adolescents and Young Adul
+2026-08-01 21:59:32 | INFO     | 
+2026-08-01 21:59:32 | INFO     | Multifactorial Regulation of Inflammatory Bone Loss in Chronic Inflamm
+2026-08-01 21:59:32 | INFO     | 
+2026-08-01 21:59:32 | INFO     | An innovative organoid model to screen for bacteria and their metaboli
+2026-08-01 21:59:32 | INFO     | 
+2026-08-01 21:59:32 | INFO     | New Anterior Surgical Approach to Pterygopalatine Fossa for Resection 
+2026-08-01 21:59:32 | INFO     | 
+2026-08-01 21:59:32 | INFO     | Anticoagulation in cancer patients with atrial fibrillation: recent ad
+2026-08-01 21:59:32 | INFO     | 
+2026-08-01 21:59:32 | INFO     | Assessment of professional practise on Helicobacter pylori in paediatr
+2026-08-01 21:59:32 | INFO     | 
+2026-08-01 21:59:32 | INFO     | Oral GSDMD-N mRNA Nanoparticle-Induced Pyroptosis for the Treatment of
+2026-08-01 21:59:32 | INFO     | 
+2026-08-01 21:59:32 | INFO     | Prophylactic epidural blood patch for cerebrospinal fluid leakage afte
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Zinc-stabilized stannous fluoride modulates the periodontal microbiome
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Combining fruquintinib with TAS-102 as a promising strategy: antitumor
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Mandibular metastatic lung cancer: a rare case report with multimodal 
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Automated extraction and evaluation of anterior esthetic parameters: A
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | [The modified submental artery island flap for reconstruction of mandi
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Triplet Radio-Chemo-Immunotherapy Reprograms the PD-L1-CDK6 Axis to Re
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Risk Factors for Radiation-Induced Oral Mucositis in Patients With Hea
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Prognostic value of the 5-Item Modified Frailty Index in elderly patie
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Synthesis and evaluation of pyrazole-fused quinoline hybrids as dual-f
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Improved donor-site biomechanics and functional recovery with xenogene
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Chemical-Biological Fixation for Enhanced Bone Augmentation in Guided 
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Spatiotemporal multiomics uncover tumor ecosystem dynamics during meta
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Intravenous Opioid Dose Titration for Refractory Cancer Pain: A Compar
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Aurone analog LYK01 exerts oxidative stress-dependent antiproliferatio
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | FDX1 expression promotes DSF/Cu-induced cuproptosis in gastric cancer 
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Granular cell tumor mimicking breast carcinoma in a 49-year-old female
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Knowledge and Awareness of HPV, Its Link to Oral and Oropharyngeal Can
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Fat Graft Transfer in Nasal Tip Reconstruction.
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Comparative Effectiveness Between Radial Forearm Flap and Pectoralis M
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | From bench to bowel: translating targeted drug delivery through gastro
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Radiotherapy-Induced Weight Loss and Malnutrition in Head and Neck Can
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Ethical, Legal, and Social Implications of Artificial Intelligence in 
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Diversion ostomy improves treatment tolerance, conversion surgery, and
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Sarcopenia in breast cancer: prognostic values and emerging therapeuti
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Psilocybin-Assisted Early Palliative Care for Demoralization and Chron
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Long-term changes of irradiated oral mucosa in patients with head and 
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Profiling Multiplexed Protein-Specific Sialylation in Cancer Drug Resi
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Exosome-Mediated Delivery of PROTACs for Targeted Protein Degradation 
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | The Combined Effect of Obesity and Contraceptive Use on Pulmonary Embo
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Minimally Invasive Raman Spectroscopy for Detection of Lymph Node Meta
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Lymph Node Yield as A Quality Metric in the Treatment of Oral Cavity S
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | The VIVA Regimen (Vinorelbine, Ifosfamide, Vincristine, and Actinomyci
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Adenoid Cystic Carcinoma of the Lip: A Case Report.
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Development and characterization of photo-responsive antimicrobial res
+2026-08-01 21:59:33 | INFO     | 
+2026-08-01 21:59:33 | INFO     | Long-term Outcomes of OGSG1108: A Supplemental Study of Oral Nutrition
+2026-08-01 21:59:34 | INFO     | 
+2026-08-01 21:59:34 | INFO     | Cephaeline Disrupts Cancer Stem Cell Pathways to Enhance Chemotherapy 
+2026-08-01 21:59:34 | INFO     | 
+2026-08-01 21:59:34 | INFO     | Genetic Association Between Immune Cells and Oral Cancer: A Mendelian 
+2026-08-01 21:59:34 | INFO     | 
+2026-08-01 21:59:34 | INFO     | Comparison of 5-aminolevulinic acid-induced hypotension of extending t
+2026-08-01 21:59:34 | INFO     | 
+2026-08-01 21:59:34 | INFO     | Helicolysins emerge as a new family of metzincin metallopeptidases in 
+2026-08-01 21:59:34 | INFO     | 
+2026-08-01 21:59:34 | INFO     | Design, synthesis, and biological evaluation of pyrrolo[2,3-c]pyridin-
+2026-08-01 21:59:34 | INFO     | 
+2026-08-01 21:59:34 | INFO     | Evolution of hazard of recurrence and death after surgery for orophary
+2026-08-01 21:59:34 | INFO     | 
+2026-08-01 21:59:34 | INFO     | Thirty-Year Trends (1991-2020) in Head and Neck Cancer Incidence Rates
+2026-08-01 21:59:34 | INFO     | 
+2026-08-01 21:59:34 | INFO     | Cancer-induced nerve injury unveils a sympathetic-to-sensory nerve axi
+2026-08-01 21:59:34 | INFO     | 
+2026-08-01 21:59:34 | INFO     | Targeting autophagy in oral squamous cell carcinoma chemoresistance: m
+2026-08-01 21:59:34 | INFO     | 
+2026-08-01 21:59:34 | INFO     | Comparative efficacy of two photobiomodulation protocols transcutaneou
+2026-08-01 21:59:34 | INFO     | 
+2026-08-01 21:59:34 | INFO     | Exploratory transcriptomic analysis of low-grade oral epithelial dyspl
+2026-08-01 21:59:34 | INFO     | 
+2026-08-01 21:59:34 | INFO     | Predictors of Steroid Failure and Outcomes of Rescue Therapy in Severe
+2026-08-01 21:59:34 | INFO     | 
+2026-08-01 21:59:34 | INFO     | Histology and immune impact in OSCC.
+2026-08-01 21:59:34 | INFO     | 
+2026-08-01 21:59:34 | INFO     | Porphyromonas gingivalis Translocation Along the Oral-Atrial Axis: A M
+2026-08-01 21:59:34 | INFO     | 
+2026-08-01 21:59:34 | INFO     | The Marine Triterpene Stellettin B Triggers Mitochondrial-to-Nuclear T
+2026-08-01 21:59:34 | INFO     | 
+2026-08-01 21:59:34 | INFO     | SYNCRIP drives ferroptosis resistance and metabolic activation via SIR
+2026-08-01 21:59:34 | INFO     | 
+2026-08-01 21:59:34 | INFO     | Cyr61 Promotes Oral Squamous Cell Carcinoma Cell Motility via an Integ
+2026-08-01 21:59:34 | INFO     | 
+2026-08-01 21:59:34 | INFO     | Association of NAP1L1 polymorphism with clinicopathological progressio
+2026-08-01 21:59:34 | INFO     | 
+2026-08-01 21:59:34 | INFO     | Traction-assisted Endoscopic Retrograde Cholangiopancreatography Using
+2026-08-01 21:59:34 | INFO     | 
+2026-08-01 21:59:34 | INFO     | Ferroptosis contributes to quercetin-induced anti-cancer activity thro
+2026-08-01 21:59:34 | INFO     | 
+2026-08-01 21:59:34 | INFO     | Bovine-derived H5N1 influenza virus efficiently infects lactating swin
+2026-08-01 21:59:34 | INFO     | 
+2026-08-01 21:59:34 | INFO     | Surgery Versus Radiotherapy in Older Adults with Oral Cavity Cancer: A
+2026-08-01 21:59:34 | INFO     | 
+2026-08-01 21:59:34 | INFO     | Assessment of Anatomic Surface Contour Variations During Radiation The
+2026-08-01 21:59:34 | INFO     | Retrieved 80 papers
+2026-08-01 21:59:34 | INFO     | 
+Searching OpenAlex...
+2026-08-01 21:59:34 | INFO     | Provider: OpenAlex
+2026-08-01 21:59:38 | INFO     | Retrieved 50 papers
+2026-08-01 21:59:38 | INFO     | 
+Searching CORE...
+2026-08-01 21:59:38 | INFO     | Provider: CORE
+2026-08-01 21:59:44 | INFO     | Retrieved 40 papers
+2026-08-01 21:59:44 | INFO     | 
+Searching Crossref...
+2026-08-01 21:59:44 | INFO     | Provider: Crossref
+2026-08-01 21:59:46 | INFO     | Retrieved 30 papers
+2026-08-01 21:59:46 | INFO     | 
+Searching Europe PMC...
+2026-08-01 21:59:46 | INFO     | Provider: Europe PMC
+2026-08-01 21:59:49 | INFO     | 
+2026-08-01 21:59:49 | INFO     | Nanoimiquimod for oral cancer prevention.
+2026-08-01 21:59:49 | INFO     | 
+2026-08-01 21:59:49 | INFO     | Microbiome as prognostic indicator in oral cancer.
+2026-08-01 21:59:49 | INFO     | 
+2026-08-01 21:59:49 | INFO     | Does Everything That Grows in the Mouth, Oral Cancer?
+2026-08-01 21:59:49 | INFO     | 
+2026-08-01 21:59:49 | INFO     | Biosensors for oral cancer detection: a scoping review.
+2026-08-01 21:59:49 | INFO     | 
+2026-08-01 21:59:49 | INFO     | Comment on "Periodontitis and Oral Cancer" by Xia and Song.
+2026-08-01 21:59:49 | INFO     | 
+2026-08-01 21:59:49 | INFO     | Oral Cancer Education Gaps in Dental Practice.
+2026-08-01 21:59:49 | INFO     | 
+2026-08-01 21:59:49 | INFO     | Nanotechnology-Empowered Photodynamic Therapy for Improved Oral Cancer Treatment
+2026-08-01 21:59:49 | INFO     | 
+2026-08-01 21:59:49 | INFO     | Mortality trends of Oral Cancer in the United States: a retrospective analysis.
+2026-08-01 21:59:49 | INFO     | 
+2026-08-01 21:59:49 | INFO     | Oral cancer large observational screening study in Hungary.
+2026-08-01 21:59:49 | INFO     | 
+2026-08-01 21:59:49 | INFO     | Striving for Racial Equity in Oral Cancer Research: A Case Study.
+2026-08-01 21:59:49 | INFO     | 
+2026-08-01 21:59:49 | INFO     | A Pilot Study of the Diagnosis of Oral Cancer Through the Development of an AI A
+2026-08-01 21:59:49 | INFO     | 
+2026-08-01 21:59:49 | INFO     | Genetic Association Between Immune Cells and Oral Cancer: A Mendelian Randomizat
+2026-08-01 21:59:49 | INFO     | 
+2026-08-01 21:59:49 | INFO     | Mechanistic pathways of dysbiosis in oral cancer development.
+2026-08-01 21:59:49 | INFO     | 
+2026-08-01 21:59:49 | INFO     | Neoadjuvant Immunochemotherapy Reduces Major Wound Complications in Oral Cancer 
+2026-08-01 21:59:50 | INFO     | 
+2026-08-01 21:59:50 | INFO     | Oral cancer in the era of precision medicine: molecular targets and technologica
+2026-08-01 21:59:50 | INFO     | 
+2026-08-01 21:59:50 | INFO     | Construction and validation of a predictive model for postoperative psychologica
+2026-08-01 21:59:50 | INFO     | 
+2026-08-01 21:59:50 | INFO     | The role of the oral microbiome in oral cancer (OSCC).
+2026-08-01 21:59:50 | INFO     | 
+2026-08-01 21:59:50 | INFO     | Oral cancer and the impact of glossectomy: challenges and pathways to recovery.
+2026-08-01 21:59:50 | INFO     | 
+2026-08-01 21:59:50 | INFO     | Single-Port Robotic Postauricular Neck Dissection With Transoral Anastomosis for
+2026-08-01 21:59:50 | INFO     | 
+2026-08-01 21:59:50 | INFO     | Non-invasive biomarkers for early oral cancer detection through multiomics appro
+2026-08-01 21:59:50 | INFO     | 
+2026-08-01 21:59:50 | INFO     | Metabolic Reprogramming in Oral Cancer: A Narrative Review of Therapeutic Perspe
+2026-08-01 21:59:50 | INFO     | 
+2026-08-01 21:59:50 | INFO     | Metal-based Chemotherapeutics Targeting Oral Cancer: A Review.
+2026-08-01 21:59:50 | INFO     | 
+2026-08-01 21:59:50 | INFO     | Japan: Rare oral cancer shows a distinct genetic profile.
+2026-08-01 21:59:50 | INFO     | 
+2026-08-01 21:59:50 | INFO     | Quantifying the Oral Cancer Public Awareness Deficit in Germany (2015-2023).
+2026-08-01 21:59:50 | INFO     | 
+2026-08-01 21:59:50 | INFO     | Vitamin D and Oral Cancer.
+2026-08-01 21:59:50 | INFO     | 
+2026-08-01 21:59:50 | INFO     | MMP-9 Genotypes Serve as Oral Cancer Predictive Marker for Smokers.
+2026-08-01 21:59:50 | INFO     | 
+2026-08-01 21:59:50 | INFO     | Exploring betanin regulatory impact on TGF-β and PI3K/AKT pathways in oral cance
+2026-08-01 21:59:50 | INFO     | 
+2026-08-01 21:59:50 | INFO     | The microbiome landscape of oral cancer in young patients.
+2026-08-01 21:59:50 | INFO     | 
+2026-08-01 21:59:50 | INFO     | Lipid Nanoparticle Co-Delivery of mRNA and a Small Molecule Drug for Oral Cancer
+2026-08-01 21:59:50 | INFO     | 
+2026-08-01 21:59:50 | INFO     | Tobacco, Taxation, and Cancer: Combating India's Oral Cancer Epidemic.
+2026-08-01 21:59:50 | INFO     | 
+2026-08-01 21:59:50 | INFO     | Special Issue "Oral Cancer and Disease in Humans and Animals".
+2026-08-01 21:59:50 | INFO     | 
+2026-08-01 21:59:50 | INFO     | Toward Clinical Translation of a Bimodal Fluorescence Tool for Oral Cancer Detec
+2026-08-01 21:59:50 | INFO     | 
+2026-08-01 21:59:50 | INFO     | Patient delay in oral cancer in North-Western Spain: Where do we stand?
+2026-08-01 21:59:50 | INFO     | 
+2026-08-01 21:59:50 | INFO     | Neuropilin-1 mediates nerve growth factor signaling of oral cancer pain.
+2026-08-01 21:59:50 | INFO     | 
+2026-08-01 21:59:50 | INFO     | Higher plasma catecholamine concentrations in oral cancer patients and associati
+2026-08-01 21:59:50 | INFO     | 
+2026-08-01 21:59:50 | INFO     | A model-based selection of oral cancer patient for passive scattering proton bea
+2026-08-01 21:59:50 | INFO     | 
+2026-08-01 21:59:50 | INFO     | Teledentistry: vital for oral cancer care in rural South Asia.
+2026-08-01 21:59:50 | INFO     | 
+2026-08-01 21:59:50 | INFO     | Editorial: Next-generation technologies and multidisciplinary integration for or
+2026-08-01 21:59:50 | INFO     | 
+2026-08-01 21:59:50 | INFO     | Content Validity and Test-Retest Reliability Study of Oral Cancer Awareness Ques
+2026-08-01 21:59:50 | INFO     | 
+2026-08-01 21:59:50 | INFO     | Nationwide oral cancer screening and rural-urban disparities in oral cancer diag
+2026-08-01 21:59:50 | INFO     | 
+2026-08-01 21:59:50 | INFO     | Multimodal oral cancer detection with embedding-level oversampling of fused imag
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | SLC15A4 promotes oral cancer progression by regulating TLR9 and activating the J
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | Relationship between periodontitis and oral cancer: A Mendelian randomization st
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | The overlooked toxicity of flavonoid metabolites: a cautionary note on adjunctiv
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | Systematic verification of saliva-based biosignatures for oral cancer via target
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | Bridging the Health Literacy Gap for Patients With Oral Cancer: Readability Enha
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | Interventions for oral cancer prevention: An evidence and gap map.
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | Strengths, Weaknesses, Opportunities, and Threats of AI Applications in Oral Can
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | Lymphatic Vessel Density or Area Are Not Reliable Prognostic Factors in Oral Can
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | Disability assessment and mortality risk in patients with oral cancer.
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | One-dimensional mid-IR defect-mode photonic crystal biosensor for oral cancer de
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | Oral cancer: What you should know.
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | Automatic Oral Cancer Detection Using Improved Honey Badger Algorithm-Based Feat
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | Refusal of Hospital-Based Oral Cancer Treatment Driven by Health Beliefs in Paki
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | Circulating lncRNA as Biomarkers and Therapeutics in Oral Cancer: Silent Scripts
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | Hemidesmosomal Proteins in Oral Cancer Progression: An Immunohistochemical Study
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | Oral cancer knowledge, attitudes, and practices among dentists in Kabul, Afghani
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | Novel curcumin formulations for the therapy of oral cancer: a comprehensive revi
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | Clinicopathological Profile, Stage Distribution, and Treatment Patterns of Oral 
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | Evaluating pheophorbide-a as a photosensitizer in oral cancer photodynamic thera
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | Salivary biomarkers in oral cancer diagnosis: advancing conventional treatment s
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | ENDS usage in oral cancer trials.
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | Immunological Significance of the ICI-PIT-ICI Sequence in Recurrent Oral Cancer:
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | Artificial Intelligence and Machine Learning solutions-based oral cancer screeni
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | Connecting Baseline Immune Exhaustion in Hot Tumors to Oral Cancer Recurrence an
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | A compact texture frequency spatial gating network for oral cancer classificatio
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | Point-of-CARE INFRARED IMAGING for Early Detection and Screening of Oral Cancer.
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | Emerging Therapeutic Strategies in Oral Cancer: Epigenetic, Mitochondrial and Im
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | Is YouTube a Reliable Source for Oral Cancer Self-Examination? A Cross-Sectional
+2026-08-01 21:59:51 | INFO     | 
+2026-08-01 21:59:51 | INFO     | Artificial intelligence for diagnosis and triage in oral cancer: a clinician‑cen
+2026-08-01 21:59:52 | INFO     | Retrieved 70 papers
+2026-08-01 21:59:52 | INFO     | 
+2026-08-01 21:59:52 | INFO     | ============================================================
+2026-08-01 21:59:52 | INFO     | Metadata Fusion
+2026-08-01 21:59:52 | INFO     | ============================================================
+2026-08-01 21:59:52 | INFO     | Input Papers : 290
+2026-08-01 21:59:52 | INFO     | Merged Papers: 289
+2026-08-01 21:59:52 | INFO     | Duplicates Removed: 1
+2026-08-01 21:59:52 | INFO     | ============================================================
+2026-08-01 21:59:52 | INFO     | 
+2026-08-01 21:59:52 | INFO     | ======================================================================
+2026-08-01 21:59:52 | INFO     | Provider Summary
+2026-08-01 21:59:52 | INFO     | ======================================================================
+2026-08-01 21:59:52 | INFO     | CORE                 : 40
+2026-08-01 21:59:52 | INFO     | Crossref             : 30
+2026-08-01 21:59:52 | INFO     | Europe PMC           : 69
+2026-08-01 21:59:52 | INFO     | OpenAlex             : 50
+2026-08-01 21:59:52 | INFO     | PubMed               : 80
+2026-08-01 21:59:52 | INFO     | arXiv                : 20
+2026-08-01 21:59:52 | INFO     | ----------------------------------------------------------------------
+2026-08-01 21:59:52 | INFO     | TOTAL                : 289
+2026-08-01 21:59:52 | INFO     | 
+2026-08-01 21:59:52 | INFO     | ======================================================================
+2026-08-01 21:59:52 | INFO     | Re-ranking Papers
+2026-08-01 21:59:52 | INFO     | ======================================================================
+2026-08-01 21:59:52 | INFO     | 
+2026-08-01 21:59:52 | INFO     | Top Ranked Papers
+2026-08-01 21:59:52 | INFO     | 
+2026-08-01 21:59:52 | INFO     | 01. Score=229.00 | PubMed             | 2026       | Citations=0     | Aurone analog LYK01 exerts oxidative stress-dependent antiproliferation, G2/M ar
+2026-08-01 21:59:52 | INFO     | 02. Score=229.00 | PubMed             | 2026       | Citations=0     | The Marine Triterpene Stellettin B Triggers Mitochondrial-to-Nuclear Translocati
+2026-08-01 21:59:52 | INFO     | 03. Score=224.00 | Europe PMC         | 2026       | Citations=0     | Oral cancer and the impact of glossectomy: challenges and pathways to recovery.
+2026-08-01 21:59:52 | INFO     | 04. Score=224.00 | Europe PMC         | 2026       | Citations=0     | Quantifying the Oral Cancer Public Awareness Deficit in Germany (2015-2023).
+2026-08-01 21:59:52 | INFO     | 05. Score=224.00 | Europe PMC         | 2026       | Citations=0     | The microbiome landscape of oral cancer in young patients.
+2026-08-01 21:59:52 | INFO     | 06. Score=224.00 | Europe PMC         | 2026       | Citations=0     | Special Issue "Oral Cancer and Disease in Humans and Animals".
+2026-08-01 21:59:52 | INFO     | 07. Score=224.00 | Europe PMC         | 2026       | Citations=0     | Content Validity and Test-Retest Reliability Study of Oral Cancer Awareness Ques
+2026-08-01 21:59:52 | INFO     | 08. Score=224.00 | Europe PMC         | 2026       | Citations=0     | Nationwide oral cancer screening and rural-urban disparities in oral cancer diag
+2026-08-01 21:59:52 | INFO     | 09. Score=224.00 | Europe PMC         | 2026       | Citations=0     | Relationship between periodontitis and oral cancer: A Mendelian randomization st
+2026-08-01 21:59:52 | INFO     | 10. Score=224.00 | Europe PMC         | 2026       | Citations=0     | Oral cancer knowledge, attitudes, and practices among dentists in Kabul, Afghani
+2026-08-01 21:59:52 | INFO     | 11. Score=224.00 | Europe PMC         | 2026       | Citations=0     | Clinicopathological Profile, Stage Distribution, and Treatment Patterns of Oral 
+2026-08-01 21:59:52 | INFO     | 12. Score=224.00 | Europe PMC         | 2026       | Citations=0     | Emerging Therapeutic Strategies in Oral Cancer: Epigenetic, Mitochondrial and Im
+2026-08-01 21:59:52 | INFO     | 13. Score=220.00 | CORE               | 2024       | Citations=0     | Estimating the burden of care for oral potentially malignant disorders and oral 
+2026-08-01 21:59:52 | INFO     | 14. Score=220.00 | CORE               | 2024       | Citations=0     | Current advances of oral cancer in Taiwan
+2026-08-01 21:59:52 | INFO     | 15. Score=220.00 | CORE               | 2024       | Citations=0     | Clinical practice guideline of the Spanish society of oral surgery  for dental c
+2026-08-01 21:59:52 | INFO     | 16. Score=219.00 | PubMed             | 2026       | Citations=0     | A novel neoadjuvant immunotherapy confers improved overall survival in oral canc
+2026-08-01 21:59:52 | INFO     | 17. Score=219.00 | PubMed             | 2026       | Citations=0     | New Anterior Surgical Approach to Pterygopalatine Fossa for Resection of Oral Ca
+2026-08-01 21:59:52 | INFO     | 18. Score=219.00 | PubMed             | 2026       | Citations=0     | Genetic Association Between Immune Cells and Oral Cancer: A Mendelian Randomizat
+2026-08-01 21:59:52 | INFO     | 19. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Biosensors for oral cancer detection: a scoping review.
+2026-08-01 21:59:52 | INFO     | 20. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Nanotechnology-Empowered Photodynamic Therapy for Improved Oral Cancer Treatment
+2026-08-01 21:59:52 | INFO     | 21. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Mortality trends of Oral Cancer in the United States: a retrospective analysis.
+2026-08-01 21:59:52 | INFO     | 22. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Oral cancer large observational screening study in Hungary.
+2026-08-01 21:59:52 | INFO     | 23. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Striving for Racial Equity in Oral Cancer Research: A Case Study.
+2026-08-01 21:59:52 | INFO     | 24. Score=214.00 | Europe PMC         | 2026       | Citations=0     | A Pilot Study of the Diagnosis of Oral Cancer Through the Development of an AI A
+2026-08-01 21:59:52 | INFO     | 25. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Oral cancer in the era of precision medicine: molecular targets and technologica
+2026-08-01 21:59:52 | INFO     | 26. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Construction and validation of a predictive model for postoperative psychologica
+2026-08-01 21:59:52 | INFO     | 27. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Non-invasive biomarkers for early oral cancer detection through multiomics appro
+2026-08-01 21:59:52 | INFO     | 28. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Metabolic Reprogramming in Oral Cancer: A Narrative Review of Therapeutic Perspe
+2026-08-01 21:59:52 | INFO     | 29. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Metal-based Chemotherapeutics Targeting Oral Cancer: A Review.
+2026-08-01 21:59:52 | INFO     | 30. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Vitamin D and Oral Cancer.
+2026-08-01 21:59:52 | INFO     | 31. Score=214.00 | Europe PMC         | 2026       | Citations=0     | MMP-9 Genotypes Serve as Oral Cancer Predictive Marker for Smokers.
+2026-08-01 21:59:52 | INFO     | 32. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Exploring betanin regulatory impact on TGF-β and PI3K/AKT pathways in oral cance
+2026-08-01 21:59:52 | INFO     | 33. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Lipid Nanoparticle Co-Delivery of mRNA and a Small Molecule Drug for Oral Cancer
+2026-08-01 21:59:52 | INFO     | 34. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Toward Clinical Translation of a Bimodal Fluorescence Tool for Oral Cancer Detec
+2026-08-01 21:59:52 | INFO     | 35. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Patient delay in oral cancer in North-Western Spain: Where do we stand?
+2026-08-01 21:59:52 | INFO     | 36. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Neuropilin-1 mediates nerve growth factor signaling of oral cancer pain.
+2026-08-01 21:59:52 | INFO     | 37. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Higher plasma catecholamine concentrations in oral cancer patients and associati
+2026-08-01 21:59:52 | INFO     | 38. Score=214.00 | Europe PMC         | 2026       | Citations=0     | A model-based selection of oral cancer patient for passive scattering proton bea
+2026-08-01 21:59:52 | INFO     | 39. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Multimodal oral cancer detection with embedding-level oversampling of fused imag
+2026-08-01 21:59:52 | INFO     | 40. Score=214.00 | Europe PMC         | 2026       | Citations=0     | SLC15A4 promotes oral cancer progression by regulating TLR9 and activating the J
+2026-08-01 21:59:52 | INFO     | 41. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Bridging the Health Literacy Gap for Patients With Oral Cancer: Readability Enha
+2026-08-01 21:59:52 | INFO     | 42. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Interventions for oral cancer prevention: An evidence and gap map.
+2026-08-01 21:59:52 | INFO     | 43. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Strengths, Weaknesses, Opportunities, and Threats of AI Applications in Oral Can
+2026-08-01 21:59:52 | INFO     | 44. Score=214.00 | Europe PMC         | 2026       | Citations=0     | One-dimensional mid-IR defect-mode photonic crystal biosensor for oral cancer de
+2026-08-01 21:59:52 | INFO     | 45. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Automatic Oral Cancer Detection Using Improved Honey Badger Algorithm-Based Feat
+2026-08-01 21:59:52 | INFO     | 46. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Refusal of Hospital-Based Oral Cancer Treatment Driven by Health Beliefs in Paki
+2026-08-01 21:59:52 | INFO     | 47. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Hemidesmosomal Proteins in Oral Cancer Progression: An Immunohistochemical Study
+2026-08-01 21:59:52 | INFO     | 48. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Novel curcumin formulations for the therapy of oral cancer: a comprehensive revi
+2026-08-01 21:59:52 | INFO     | 49. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Immunological Significance of the ICI-PIT-ICI Sequence in Recurrent Oral Cancer:
+2026-08-01 21:59:52 | INFO     | 50. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Artificial Intelligence and Machine Learning solutions-based oral cancer screeni
+2026-08-01 21:59:52 | INFO     | 51. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Connecting Baseline Immune Exhaustion in Hot Tumors to Oral Cancer Recurrence an
+2026-08-01 21:59:52 | INFO     | 52. Score=214.00 | Europe PMC         | 2026       | Citations=0     | A compact texture frequency spatial gating network for oral cancer classificatio
+2026-08-01 21:59:52 | INFO     | 53. Score=214.00 | Europe PMC         | 2026       | Citations=0     | Point-of-CARE INFRARED IMAGING for Early Detection and Screening of Oral Cancer.
+2026-08-01 21:59:52 | INFO     | 54. Score=210.00 | CORE               | 2021       | Citations=0     | Adequate surgical margins for oral cancer: A Taiwan cancer registry national dat
+2026-08-01 21:59:52 | INFO     | 55. Score=209.00 | arXiv              | 2025-03-28 | Citations=0     | Diffusion models applied to skin and oral cancer classification
+2026-08-01 21:59:52 | INFO     | 56. Score=209.00 | arXiv              | 2025-06-11 | Citations=0     | Improving Oral Cancer Outcomes Through Machine Learning and Dimensionality Reduc
+2026-08-01 21:59:52 | INFO     | 57. Score=209.00 | arXiv              | 2026-03-11 | Citations=0     | Novel Architecture of RPA In Oral Cancer Lesion Detection
+2026-08-01 21:59:52 | INFO     | 58. Score=209.00 | arXiv              | 2025-10-02 | Citations=0     | Robust Classification of Oral Cancer with Limited Training Data
+2026-08-01 21:59:52 | INFO     | 59. Score=209.00 | arXiv              | 2025-08-08 | Citations=0     | Improving Diagnostic Accuracy for Oral Cancer with inpainting Synthesis Lesions 
+2026-08-01 21:59:52 | INFO     | 60. Score=209.00 | Europe PMC         | 2026       | Citations=0     | Salivary biomarkers in oral cancer diagnosis: advancing conventional treatment s
+2026-08-01 21:59:52 | INFO     | 61. Score=209.00 | Europe PMC         | 2026       | Citations=0     | Artificial intelligence for diagnosis and triage in oral cancer: a clinician‑cen
+2026-08-01 21:59:52 | INFO     | 62. Score=205.00 | CORE               | 2018       | Citations=0     | Oral microbiome and oral cancer risk
+2026-08-01 21:59:52 | INFO     | 63. Score=205.00 | CORE               | 2017       | Citations=0     | The burden of oral cancer in sub-Saharan Africa
+2026-08-01 21:59:52 | INFO     | 64. Score=204.00 | arXiv              | 2022-03-31 | Citations=0     | Manipulation of oral cancer speech using neural articulatory synthesis
+2026-08-01 21:59:52 | INFO     | 65. Score=204.00 | arXiv              | 2023-10-03 | Citations=0     | OCU-Net: A Novel U-Net Architecture for Enhanced Oral Cancer Segmentation
+2026-08-01 21:59:52 | INFO     | 66. Score=204.00 | arXiv              | 2022-11-03 | Citations=0     | Multimodal Optical Techniques in Pre-Clinical Evaluation of Oral Cancer: Fluores
+2026-08-01 21:59:52 | INFO     | 67. Score=200.00 | CORE               | 2009       | Citations=0     | Diagnostic aids in the screening of oral cancer
+2026-08-01 21:59:52 | INFO     | 68. Score=200.00 | CORE               | 2014       | Citations=0     | Oral cancer in Taiwan: is diabetes a risk factor?
+2026-08-01 21:59:52 | INFO     | 69. Score=200.00 | CORE               | 2013       | Citations=0     | Oral Cancer Awareness and its Determinants among a Selected Malaysian Population
+2026-08-01 21:59:52 | INFO     | 70. Score=200.00 | CORE               | 2009       | Citations=0     | The mRNA profile of genes in betel quid chewing oral cancer patients.
+2026-08-01 21:59:52 | INFO     | 71. Score=200.00 | CORE               | 2010       | Citations=0     | Screening programmes for the early detection and prevention of oral cancer
+2026-08-01 21:59:52 | INFO     | 72. Score=200.00 | CORE               | 2014       | Citations=0     | Functional implication of TGFBR3 dysregulation and its clinical application in o
+2026-08-01 21:59:52 | INFO     | 73. Score=200.00 | CORE               | 2011       | Citations=0     | Early diagnosis in primary oral cancer: is it possible?
+2026-08-01 21:59:52 | INFO     | 74. Score=200.00 | CORE               | 2015       | Citations=0     | [[alternative]]TGF-β enhances mir-455-5p expression that regulates tumorigenesis
+2026-08-01 21:59:52 | INFO     | 75. Score=200.00 | CORE               | 2013       | Citations=0     | Are we able to reduce the mortality and morbidity of oral cancer: some considera
+2026-08-01 21:59:52 | INFO     | 76. Score=199.00 | arXiv              | 2020-07-28 | Citations=0     | Detecting and analysing spontaneous oral cancer speech in the wild
+2026-08-01 21:59:52 | INFO     | 77. Score=199.00 | arXiv              | 2020-11-23 | Citations=0     | Transfer Learning for Oral Cancer Detection using Microscopic Images
+2026-08-01 21:59:52 | INFO     | 78. Score=199.00 | PubMed             | 2026       | Citations=0     | Cephaeline Disrupts Cancer Stem Cell Pathways to Enhance Chemotherapy Response i
+2026-08-01 21:59:52 | INFO     | 79. Score=199.00 | Europe PMC         | 2026       | Citations=0     | Nanoimiquimod for oral cancer prevention.
+2026-08-01 21:59:52 | INFO     | 80. Score=199.00 | Europe PMC         | 2026       | Citations=0     | Microbiome as prognostic indicator in oral cancer.
+2026-08-01 21:59:52 | INFO     | 81. Score=199.00 | Europe PMC         | 2026       | Citations=0     | Mechanistic pathways of dysbiosis in oral cancer development.
+2026-08-01 21:59:52 | INFO     | 82. Score=199.00 | Europe PMC         | 2026       | Citations=0     | Neoadjuvant Immunochemotherapy Reduces Major Wound Complications in Oral Cancer 
+2026-08-01 21:59:52 | INFO     | 83. Score=199.00 | Europe PMC         | 2026       | Citations=0     | The role of the oral microbiome in oral cancer (OSCC).
+2026-08-01 21:59:52 | INFO     | 84. Score=199.00 | Europe PMC         | 2026       | Citations=0     | Single-Port Robotic Postauricular Neck Dissection With Transoral Anastomosis for
+2026-08-01 21:59:52 | INFO     | 85. Score=199.00 | Europe PMC         | 2026       | Citations=0     | Systematic verification of saliva-based biosignatures for oral cancer via target
+2026-08-01 21:59:52 | INFO     | 86. Score=199.00 | Europe PMC         | 2026       | Citations=0     | Lymphatic Vessel Density or Area Are Not Reliable Prognostic Factors in Oral Can
+2026-08-01 21:59:52 | INFO     | 87. Score=199.00 | Europe PMC         | 2026       | Citations=0     | Circulating lncRNA as Biomarkers and Therapeutics in Oral Cancer: Silent Scripts
+2026-08-01 21:59:52 | INFO     | 88. Score=199.00 | Europe PMC         | 2026       | Citations=0     | Evaluating pheophorbide-a as a photosensitizer in oral cancer photodynamic thera
+2026-08-01 21:59:52 | INFO     | 89. Score=197.00 | CORE               | 2021       | Citations=0     | Immune checkpoint inhibitors in advanced oral cancer
+2026-08-01 21:59:52 | INFO     | 90. Score=194.00 | arXiv              | 2019-10-23 | Citations=0     | A Deep Learning based Pipeline for Efficient Oral Cancer Screening on Whole Slid
+2026-08-01 21:59:52 | INFO     | 91. Score=192.00 | CORE               | 2017       | Citations=0     | Genetic Abnormalities in Oral Leukoplakia and Oral Cancer Progression
+2026-08-01 21:59:52 | INFO     | 92. Score=189.00 | arXiv              | 2016-02-23 | Citations=0     | Dissortativity and duplications in Oral cancer
+2026-08-01 21:59:52 | INFO     | 93. Score=187.00 | CORE               | 2010       | Citations=0     | Developing tissue engineered models of oral mucosa and oral cancer to study nove
+2026-08-01 21:59:52 | INFO     | 94. Score=187.00 | CORE               | 2012       | Citations=0     | Possible Association between Nickel and Chromium and Oral Cancer: A Case- Contro
+2026-08-01 21:59:52 | INFO     | 95. Score=187.00 | CORE               | 2002       | Citations=0     | Risk factors for oral cancer; A case-control study
+2026-08-01 21:59:52 | INFO     | 96. Score=187.00 | CORE               | 2002       | Citations=0     | Establishment of Oral Cancer Cell Lines and their Biologic Characterization
+2026-08-01 21:59:52 | INFO     | 97. Score=180.00 | CORE               | 2010       | Citations=0     | Interventions for the treatment of oral cavity and oropharyngeal cancer: chemoth
+2026-08-01 21:59:52 | INFO     | 98. Score=180.00 | CORE               | 2012       | Citations=0     | Clinical assessment to screen for the detection of oral cavity cancer and potent
+2026-08-01 21:59:52 | INFO     | 99. Score=179.00 | PubMed             | 2026       | Citations=0     | Knowledge and Awareness of HPV, Its Link to Oral and Oropharyngeal Cancer and Va
+2026-08-01 21:59:52 | INFO     | 100. Score=179.00 | PubMed             | 2026       | Citations=0     | Comparative efficacy of two photobiomodulation protocols transcutaneous versus i
+2026-08-01 21:59:52 | INFO     | 
+2026-08-01 21:59:52 | INFO     | ======================================================================
+2026-08-01 21:59:52 | INFO     | Returning 289 ranked papers
+2026-08-01 21:59:52 | INFO     | ======================================================================
+2026-08-01 21:59:52 | INFO     | 
+2026-08-01 21:59:52 | INFO     | ============================================================
+2026-08-01 21:59:52 | INFO     | Metadata Enrichment
+2026-08-01 21:59:52 | INFO     | ============================================================
+2026-08-01 21:59:52 | INFO     | Aurone analog LYK01 exerts oxidative stress-dependent antipr  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | The Marine Triterpene Stellettin B Triggers Mitochondrial-to  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Oral cancer and the impact of glossectomy: challenges and pa  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Quantifying the Oral Cancer Public Awareness Deficit in Germ  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | The microbiome landscape of oral cancer in young patients.    Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Special Issue "Oral Cancer and Disease in Humans and Animals  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Content Validity and Test-Retest Reliability Study of Oral C  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Nationwide oral cancer screening and rural-urban disparities  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Relationship between periodontitis and oral cancer: A Mendel  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Oral cancer knowledge, attitudes, and practices among dentis  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Clinicopathological Profile, Stage Distribution, and Treatme  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Emerging Therapeutic Strategies in Oral Cancer: Epigenetic,   Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Estimating the burden of care for oral potentially malignant  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Current advances of oral cancer in Taiwan                     Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Clinical practice guideline of the Spanish society of oral s  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | A novel neoadjuvant immunotherapy confers improved overall s  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | New Anterior Surgical Approach to Pterygopalatine Fossa for   Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Genetic Association Between Immune Cells and Oral Cancer: A   Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Biosensors for oral cancer detection: a scoping review.       Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Nanotechnology-Empowered Photodynamic Therapy for Improved O  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Mortality trends of Oral Cancer in the United States: a retr  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Oral cancer large observational screening study in Hungary.   Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Striving for Racial Equity in Oral Cancer Research: A Case S  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | A Pilot Study of the Diagnosis of Oral Cancer Through the De  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Oral cancer in the era of precision medicine: molecular targ  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Construction and validation of a predictive model for postop  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Non-invasive biomarkers for early oral cancer detection thro  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Metabolic Reprogramming in Oral Cancer: A Narrative Review o  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Metal-based Chemotherapeutics Targeting Oral Cancer: A Revie  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Vitamin D and Oral Cancer.                                    Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | MMP-9 Genotypes Serve as Oral Cancer Predictive Marker for S  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Exploring betanin regulatory impact on TGF-β and PI3K/AKT pa  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Lipid Nanoparticle Co-Delivery of mRNA and a Small Molecule   Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Toward Clinical Translation of a Bimodal Fluorescence Tool f  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Patient delay in oral cancer in North-Western Spain: Where d  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Neuropilin-1 mediates nerve growth factor signaling of oral   Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Higher plasma catecholamine concentrations in oral cancer pa  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | A model-based selection of oral cancer patient for passive s  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Multimodal oral cancer detection with embedding-level oversa  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | SLC15A4 promotes oral cancer progression by regulating TLR9   Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Bridging the Health Literacy Gap for Patients With Oral Canc  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Interventions for oral cancer prevention: An evidence and ga  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Strengths, Weaknesses, Opportunities, and Threats of AI Appl  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | One-dimensional mid-IR defect-mode photonic crystal biosenso  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Automatic Oral Cancer Detection Using Improved Honey Badger   Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Refusal of Hospital-Based Oral Cancer Treatment Driven by He  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Hemidesmosomal Proteins in Oral Cancer Progression: An Immun  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Novel curcumin formulations for the therapy of oral cancer:   Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Immunological Significance of the ICI-PIT-ICI Sequence in Re  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Artificial Intelligence and Machine Learning solutions-based  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Connecting Baseline Immune Exhaustion in Hot Tumors to Oral   Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | A compact texture frequency spatial gating network for oral   Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Point-of-CARE INFRARED IMAGING for Early Detection and Scree  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Adequate surgical margins for oral cancer: A Taiwan cancer r  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Diffusion models applied to skin and oral cancer classificat  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Improving Oral Cancer Outcomes Through Machine Learning and   Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Novel Architecture of RPA In Oral Cancer Lesion Detection     Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Robust Classification of Oral Cancer with Limited Training D  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Improving Diagnostic Accuracy for Oral Cancer with inpaintin  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Salivary biomarkers in oral cancer diagnosis: advancing conv  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Artificial intelligence for diagnosis and triage in oral can  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Oral microbiome and oral cancer risk                          Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | The burden of oral cancer in sub-Saharan Africa               Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Manipulation of oral cancer speech using neural articulatory  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | OCU-Net: A Novel U-Net Architecture for Enhanced Oral Cancer  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Multimodal Optical Techniques in Pre-Clinical Evaluation of   Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Diagnostic aids in the screening of oral cancer               Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Oral cancer in Taiwan: is diabetes a risk factor?             Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Oral Cancer Awareness and its Determinants among a Selected   Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | The mRNA profile of genes in betel quid chewing oral cancer   Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Screening programmes for the early detection and prevention   Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Functional implication of TGFBR3 dysregulation and its clini  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Early diagnosis in primary oral cancer: is it possible?       Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | [[alternative]]TGF-β enhances mir-455-5p expression that reg  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Are we able to reduce the mortality and morbidity of oral ca  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Detecting and analysing spontaneous oral cancer speech in th  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Transfer Learning for Oral Cancer Detection using Microscopi  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Cephaeline Disrupts Cancer Stem Cell Pathways to Enhance Che  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Nanoimiquimod for oral cancer prevention.                     Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Microbiome as prognostic indicator in oral cancer.            Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Mechanistic pathways of dysbiosis in oral cancer development  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Neoadjuvant Immunochemotherapy Reduces Major Wound Complicat  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | The role of the oral microbiome in oral cancer (OSCC).        Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Single-Port Robotic Postauricular Neck Dissection With Trans  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Systematic verification of saliva-based biosignatures for or  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Lymphatic Vessel Density or Area Are Not Reliable Prognostic  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Circulating lncRNA as Biomarkers and Therapeutics in Oral Ca  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Evaluating pheophorbide-a as a photosensitizer in oral cance  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Immune checkpoint inhibitors in advanced oral cancer          Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | A Deep Learning based Pipeline for Efficient Oral Cancer Scr  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Genetic Abnormalities in Oral Leukoplakia and Oral Cancer Pr  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Dissortativity and duplications in Oral cancer                Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Developing tissue engineered models of oral mucosa and oral   Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Possible Association between Nickel and Chromium and Oral Ca  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Risk factors for oral cancer; A case-control study            Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Establishment of Oral Cancer Cell Lines and their Biologic C  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Interventions for the treatment of oral cavity and oropharyn  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Clinical assessment to screen for the detection of oral cavi  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Knowledge and Awareness of HPV, Its Link to Oral and Orophar  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Comparative efficacy of two photobiomodulation protocols tra  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Comment on "Periodontitis and Oral Cancer" by Xia and Song.   Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Tobacco, Taxation, and Cancer: Combating India's Oral Cancer  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Editorial: Next-generation technologies and multidisciplinar  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Efficacy of Oral Melatonin Versus Oral Olanzapine in Improvi  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Oral Health and Risk of Liver Cancer: Evidence from Pooled a  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Risk Factors for Radiation-Induced Oral Mucositis in Patient  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Ethical, Legal, and Social Implications of Artificial Intell  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Comparison of 5-aminolevulinic acid-induced hypotension of e  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Surgery Versus Radiotherapy in Older Adults with Oral Cavity  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Assessment of Anatomic Surface Contour Variations During Rad  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Variations in oral microbiota associated with oral cancer     Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Ferroptosis contributes to quercetin-induced anti-cancer act  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Human Papillomavirus and Oral Cancer: The International Agen  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Salivary microRNA: Discovery, Characterization, and Clinical  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Salivary Transcriptome Diagnostics for Oral Cancer Detection  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Salivary Proteomics for Oral Cancer Biomarker Discovery       Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Challenges of the Oral Cancer Burden in India                 Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Causes of oral cancer – an appraisal of controversies         Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Oral Cancer Risk in Relation to Sexual History and Evidence   Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Positive Correlations of Oct-4 and Nanog in Oral Cancer Stem  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Current concepts in management of oral cancer – Surgery       Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Critical evaluation of diagnostic aids for the detection of   Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Oral potentially malignant disorders: A consensus report fro  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Oral cancer diagnosis and perspectives in India               Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Oral Cancer Screening: Past, Present, and Future              Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | The Oral Microbiota May Have Influence on Oral Cancer         Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Oral Cancer and Precancer: A Narrative Review on the Relevan  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Epidemiologic aspects of oral cancer                          Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Does Everything That Grows in the Mouth, Oral Cancer?         Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     | Oral Cancer Education Gaps in Dental Practice.                Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     | Teledentistry: vital for oral cancer care in rural South Asi  Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     | The overlooked toxicity of flavonoid metabolites: a cautiona  Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     | Disability assessment and mortality risk in patients with or  Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     | Oral cancer: What you should know.                            Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     | ENDS usage in oral cancer trials.                             Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     | Is YouTube a Reliable Source for Oral Cancer Self-Examinatio  Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     | Japan: Rare oral cancer shows a distinct genetic profile.     Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     | Role of Oral Microbiome Signatures in Diagnosis and Prognosi  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Oral cancer: A multicenter study                              Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Genetic etiology of oral cancer                               Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Oral GSDMD-N mRNA Nanoparticle-Induced Pyroptosis for the Tr  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Oral Cancer and Precancerous Lesions                          Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Essentials Of Oral Cancer                                     Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Surface Plasmon Resonance Scattering and Absorption of anti-  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Elective versus Therapeutic Neck Dissection in Node-Negative  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Oral cancer: Clinical features                                Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Effect of screening on oral cancer mortality in Kerala, Indi  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Oral cancer: Etiology and risk factors: A review              Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Oral cancer prevention and control – The approach of the Wor  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Epidemiology and prevention of oral cancer                    Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Betel quid chewing, cigarette smoking and alcohol consumptio  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Oral Cancer                                                   Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Lifestyle risk factors for oral cancer                        Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Screening programmes for the early detection and prevention   Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Changes in Abundance of Oral Microbiota Associated with Oral  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Survival following primary surgery for oral cancer            Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Tobacco Use and Oral Cancer: A Global Perspective             Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Exploration of Tumor-Suppressive MicroRNAs Silenced by DNA H  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Oral Cancer                                                   Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Epidemiology of Oral Cancer in Asia in the Past Decade- An U  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Snuff Dipping and Oral Cancer among Women in the Southern Un  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Role of oral microbiome on oral cancers, a review             Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Oral cancer in India: An epidemiologic and clinical review    Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Interventions for preventing oral mucositis for patients wit  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Oral and pharyngeal cancer in South Asians and non-South Asi  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Interventions for treating oral mucositis for patients with   Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Interventions for preventing oral mucositis for patients wit  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Changes of Symptoms and Depression in Oral Cavity Cancer Pat  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Distress and Care Needs in Newly Diagnosed Oral Cavity Cance  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Unmet Information Needs and Preferences in Newly Diagnosed a  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Oral vinorelbine and cisplatin with concomitant radiotherapy  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | LIHNCS - Lugol's iodine in head and neck cancer surgery : a   Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | 15-Lipoxygenase-1 induced by interleukin-4 mediates apoptosi  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Decision letter for "Effects of Public Disclosure of a Japan  Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     | Decision letter for "Effects of Public Disclosure of a Japan  Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     | Oral Cancer: Incidence and Management                         Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Is oral cancer susceptibility inherited? report of five oral  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Multimodal Management of Pain in Oral Squamous Cell Carcinom  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Prophylactic epidural blood patch for cerebrospinal fluid le  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Combining fruquintinib with TAS-102 as a promising strategy:  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Mandibular metastatic lung cancer: a rare case report with m  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Comparative Effectiveness Between Radial Forearm Flap and Pe  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Radiotherapy-Induced Weight Loss and Malnutrition in Head an  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Diversion ostomy improves treatment tolerance, conversion su  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Sarcopenia in breast cancer: prognostic values and emerging   Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Psilocybin-Assisted Early Palliative Care for Demoralization  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Exosome-Mediated Delivery of PROTACs for Targeted Protein De  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Targeting autophagy in oral squamous cell carcinoma chemores  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Cyr61 Promotes Oral Squamous Cell Carcinoma Cell Motility vi  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Association of NAP1L1 polymorphism with clinicopathological   Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | The immunology of cancer of the head and neck with particula  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Metastasis from oral cancer: an overview.                     Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Oral Cancer - An Overview                                     Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Epithelial-Mesenchymal Interactions in Oral Cancer Metastasi  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Reduced Expression of Syndecan-1 in Oral Cancer               Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Overview of Oral Cancer                                       Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Salivary Diagnostics in Oral Cancer                           Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Functional Biomarkers of Oral Cancer                          Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Oral cancer                                                   Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Effects of Multidisciplinary Care on the Survival of Patient  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Occurrence of Oral Cancer Information in U.S State Cancer Co  Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     | - Oral Cancer                                                 Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     | Prevention of oral cancer                                     Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     | The histology of oral cancer                                  Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     | - Molecular Diagnosis of Oral Cancer                          Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     | Feiwei Heji Enhances Antitumor Immunity by MLL4-Dependent Re  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Anticoagulation in cancer patients with atrial fibrillation:  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Synthesis and evaluation of pyrazole-fused quinoline hybrids  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Spatiotemporal multiomics uncover tumor ecosystem dynamics d  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Long-term changes of irradiated oral mucosa in patients with  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Long-term Outcomes of OGSG1108: A Supplemental Study of Oral  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Design, synthesis, and biological evaluation of pyrrolo[2,3-  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Thirty-Year Trends (1991-2020) in Head and Neck Cancer Incid  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Cancer-induced nerve injury unveils a sympathetic-to-sensory  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Journal of Oral Cancer and Research                           Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     | Secretion of IL-6 and IL-8 from lysophosphatidic acid-stimul  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Avaliação dos benefícios da laserterapia no controle da dor   Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Global transcriptional response of oral squamous cell carcin  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Early-Stage Oral Squamous Cell Carcinoma in Adolescents and   Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Intravenous Opioid Dose Titration for Refractory Cancer Pain  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Minimally Invasive Raman Spectroscopy for Detection of Lymph  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Exploratory transcriptomic analysis of low-grade oral epithe  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Improved donor-site biomechanics and functional recovery wit  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Prognostic value of the 5-Item Modified Frailty Index in eld  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | FDX1 expression promotes DSF/Cu-induced cuproptosis in gastr  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Profiling Multiplexed Protein-Specific Sialylation in Cancer  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Lymph Node Yield as A Quality Metric in the Treatment of Ora  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Evolution of hazard of recurrence and death after surgery fo  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Risk factors for adenocarcinoma and squamous cell carcinoma   Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | AI-Enabled Lung Cancer Prognosis                              Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Global epidemiology of oral and oropharyngeal cancer          Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | “Field cancerization” in oral stratified squamous epithelium  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Adjuvant Chemotherapy for Gastric Cancer with S-1, an Oral F  Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Triplet Radio-Chemo-Immunotherapy Reprograms the PD-L1-CDK6   Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | From bench to bowel: translating targeted drug delivery thro  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Predictors of Steroid Failure and Outcomes of Rescue Therapy  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Porphyromonas gingivalis Translocation Along the Oral-Atrial  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Traction-assisted Endoscopic Retrograde Cholangiopancreatogr  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Randomised controlled trial of fish oil supplement to treat   Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | The role of FOXM1 in oral squamous cell carcinoma             Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | A Machine Learning Challenge for Prognostic Modelling in Hea  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Oral cavity and oropharyngeal cancer                          Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Convolutional neural network models for cancer type predicti  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Artificial Intelligence-Based Image Classification for Diagn  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Assessment of professional practise on Helicobacter pylori i  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Smoking and drinking in relation to oral and pharyngeal canc  Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     | Early cancer of the oral cavity with special reference to ca  Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     | Cancer Stem Cells and Oral Cavity Cancer Metastasis           Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     | Multi-cancer molecular signatures and their interrelationshi  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Cancer Networks: A general theoretical and computational fra  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Focus on the Physics of Cancer                                Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Understanding genomic alterations in cancer genomes using an  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Risk-Stratified versus Cytology-Based Triage of Non-HPV 16/1  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Prevalence of cervical human papillomavirus infections and c  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Comparison of existing polypharmacy measures to a measure in  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Granular cell tumor mimicking breast carcinoma in a 49-year-  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Fat Graft Transfer in Nasal Tip Reconstruction.               Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Histology and immune impact in OSCC.                          Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | SYNCRIP drives ferroptosis resistance and metabolic activati  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Bovine-derived H5N1 influenza virus efficiently infects lact  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Cancer statistics, 2024                                       Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Clinical pharmacokinetics of afatinib: A systematic review.   Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Associations of the bioimpedance-derived phase angle with ea  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Zinc-stabilized stannous fluoride modulates the periodontal   Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Automated extraction and evaluation of anterior esthetic par  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | The Combined Effect of Obesity and Contraceptive Use on Pulm  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Adipose Tissue Browning in MASLD and Its Molecular Mechanism  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Multifactorial Regulation of Inflammatory Bone Loss in Chron  Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Chemical-Biological Fixation for Enhanced Bone Augmentation   Metadata Score : 4/5
+2026-08-01 21:59:52 | INFO     | Global cancer statistics                                      Metadata Score : 3/5
+2026-08-01 21:59:52 | INFO     | Artificial intelligence tools for the assessment and managem  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Bioactive Orthodontic Adhesive for Clear-Aligner Attachments  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | An innovative organoid model to screen for bacteria and thei  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | The VIVA Regimen (Vinorelbine, Ifosfamide, Vincristine, and   Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Development and characterization of photo-responsive antimic  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Helicolysins emerge as a new family of metzincin metallopept  Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | AJCC Cancer Staging Manual                                    Metadata Score : 2/5
+2026-08-01 21:59:52 | INFO     | Establishing diagnostic thresholds for adult ADHD screening   Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     | Adenoid Cystic Carcinoma of the Lip: A Case Report.           Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     | [The modified submental artery island flap for reconstructio  Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     |                                                               Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     |                                                               Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     |                                                               Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     |                                                               Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     |                                                               Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     |                                                               Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     |                                                               Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     |                                                               Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     |                                                               Metadata Score : 1/5
+2026-08-01 21:59:52 | INFO     | ============================================================
+2026-08-01 21:59:52 | INFO     | Downloading PubMed: Aurone analog LYK01 exerts oxidative stress-dependent antipr
+2026-08-01 21:59:53 | INFO     | 
+2026-08-01 21:59:53 | INFO     | Candidate URLs for: Aurone analog LYK01 exerts oxidative stress-dependent antipr
+2026-08-01 21:59:55 | INFO     | Downloading PubMed: The Marine Triterpene Stellettin B Triggers Mitochondrial-to
+2026-08-01 21:59:56 | INFO     | 
+2026-08-01 21:59:56 | INFO     | Candidate URLs for: The Marine Triterpene Stellettin B Triggers Mitochondrial-to
+2026-08-01 21:59:58 | INFO     |   [FAILED] https://europepmc.org/articles/PMC13411358?pdf=render -> 500 Server Error:  for url: https://europepmc.org/api/getPdf?pmcid=PMC13411358
+2026-08-01 21:59:59 | INFO     |   [SKIP] https://pmc.ncbi.nlm.nih.gov/articles/PMC13411358/pdf/ -> not a PDF (Content-Type: text/html; charset=utf-8, signature check failed)
+2026-08-01 21:59:59 | INFO     | Failed all candidates: The Marine Triterpene Stellettin B Triggers Mitochondrial-to
+2026-08-01 21:59:59 | INFO     | Downloading Europe PMC: Oral cancer and the impact of glossectomy: challenges and pa
+2026-08-01 22:00:00 | INFO     | 
+2026-08-01 22:00:00 | INFO     | Candidate URLs for: Oral cancer and the impact of glossectomy: challenges and pa
+2026-08-01 22:00:13 | INFO     | Downloading Europe PMC: Quantifying the Oral Cancer Public Awareness Deficit in Germ
+2026-08-01 22:00:14 | INFO     | 
+2026-08-01 22:00:14 | INFO     | Candidate URLs for: Quantifying the Oral Cancer Public Awareness Deficit in Germ
+2026-08-01 22:00:18 | INFO     | Downloading Europe PMC: The microbiome landscape of oral cancer in young patients.
+2026-08-01 22:00:19 | INFO     | 
+2026-08-01 22:00:19 | INFO     | Candidate URLs for: The microbiome landscape of oral cancer in young patients.
+2026-08-01 22:00:26 | INFO     | Downloading Europe PMC: Special Issue "Oral Cancer and Disease in Humans and Animals
+2026-08-01 22:00:27 | INFO     | 
+2026-08-01 22:00:27 | INFO     | Candidate URLs for: Special Issue "Oral Cancer and Disease in Humans and Animals
+2026-08-01 22:00:34 | INFO     | Downloading CORE: Estimating the burden of care for oral potentially malignant
+2026-08-01 22:00:35 | INFO     | 
+2026-08-01 22:00:35 | INFO     | Candidate URLs for: Estimating the burden of care for oral potentially malignant
+2026-08-01 22:00:38 | INFO     |   [FAILED] https://core.ac.uk/download/639141209.pdf -> 404 Client Error: Not Found for url: https://pdf.core.ac.uk/corefilesystem/pdf/1989/639141209.pdf?se=2026-08-01T16%3A33%3A37Z&sp=r&sv=2026-06-06&sr=b&rscd=inline%3B%20filename%3D%22639141209.pdf%22&rsct=application/pdf&sig=3maKJZ0oafjQopY8XACpX7M2bFCd7e%2BQY67uXM4flQw%3D
+2026-08-01 22:00:38 | INFO     | Failed all candidates: Estimating the burden of care for oral potentially malignant
+2026-08-01 22:00:38 | INFO     | Downloading CORE: Current advances of oral cancer in Taiwan
+2026-08-01 22:00:39 | INFO     | 
+2026-08-01 22:00:39 | INFO     | Candidate URLs for: Current advances of oral cancer in Taiwan
+2026-08-01 22:00:42 | INFO     |   [FAILED] https://core.ac.uk/download/619661056.pdf -> 404 Client Error: Not Found for url: https://pdf.core.ac.uk/corefilesystem/pdf/3061/619661056.pdf?se=2026-08-01T16%3A33%3A42Z&sp=r&sv=2026-06-06&sr=b&rscd=inline%3B%20filename%3D%22619661056.pdf%22&rsct=application/pdf&sig=u6Cvdh7JiB0tmCfKkjX0BNJSHjLRNlQKlqkGPYtcUPU%3D
+2026-08-01 22:00:42 | INFO     | Failed all candidates: Current advances of oral cancer in Taiwan
+2026-08-01 22:00:42 | INFO     | Downloading CORE: Clinical practice guideline of the Spanish society of oral s
+2026-08-01 22:00:43 | INFO     | 
+2026-08-01 22:00:43 | INFO     | Candidate URLs for: Clinical practice guideline of the Spanish society of oral s
+2026-08-01 22:00:45 | INFO     |   [FAILED] https://core.ac.uk/download/621332731.pdf -> 404 Client Error: Not Found for url: https://pdf.core.ac.uk/corefilesystem/pdf/1582/621332731.pdf?se=2026-08-01T16%3A33%3A45Z&sp=r&sv=2026-06-06&sr=b&rscd=inline%3B%20filename%3D%22621332731.pdf%22&rsct=application/pdf&sig=zt7q2yffqGso/EnSb9G0vMAC6QwUVZ7cRbG740Soqmw%3D
+2026-08-01 22:00:45 | INFO     | Failed all candidates: Clinical practice guideline of the Spanish society of oral s
+2026-08-01 22:00:45 | INFO     | Downloading PubMed: A novel neoadjuvant immunotherapy confers improved overall s
+2026-08-01 22:00:46 | INFO     | 
+2026-08-01 22:00:46 | INFO     | Candidate URLs for: A novel neoadjuvant immunotherapy confers improved overall s
+2026-08-01 22:00:46 | INFO     | Failed all candidates: A novel neoadjuvant immunotherapy confers improved overall s
+2026-08-01 22:00:46 | INFO     | Downloading PubMed: New Anterior Surgical Approach to Pterygopalatine Fossa for 
+2026-08-01 22:00:47 | INFO     | 
+2026-08-01 22:00:47 | INFO     | Candidate URLs for: New Anterior Surgical Approach to Pterygopalatine Fossa for 
+2026-08-01 22:00:47 | INFO     | Failed all candidates: New Anterior Surgical Approach to Pterygopalatine Fossa for 
+2026-08-01 22:00:47 | INFO     | Downloading PubMed: Genetic Association Between Immune Cells and Oral Cancer: A 
+2026-08-01 22:00:48 | INFO     | 
+2026-08-01 22:00:48 | INFO     | Candidate URLs for: Genetic Association Between Immune Cells and Oral Cancer: A 
+2026-08-01 22:00:48 | INFO     | Failed all candidates: Genetic Association Between Immune Cells and Oral Cancer: A 
+2026-08-01 22:00:48 | INFO     | Downloading CORE: Adequate surgical margins for oral cancer: A Taiwan cancer r
+2026-08-01 22:00:49 | INFO     | 
+2026-08-01 22:00:49 | INFO     | Candidate URLs for: Adequate surgical margins for oral cancer: A Taiwan cancer r
+2026-08-01 22:00:51 | INFO     |   [FAILED] https://core.ac.uk/download/475606719.pdf -> 404 Client Error: Not Found for url: https://pdf.core.ac.uk/corefilesystem/pdf/3061/475606719.pdf?se=2026-08-01T16%3A33%3A51Z&sp=r&sv=2026-06-06&sr=b&rscd=inline%3B%20filename%3D%22475606719.pdf%22&rsct=application/pdf&sig=4wflcOalXHihjb/xOiYoO1zunlWTejx%2BKVz1mrigBV8%3D
+2026-08-01 22:00:51 | INFO     | Failed all candidates: Adequate surgical margins for oral cancer: A Taiwan cancer r
+2026-08-01 22:00:51 | INFO     | Downloading arXiv: Diffusion models applied to skin and oral cancer classificat
+2026-08-01 22:00:51 | INFO     | 
+2026-08-01 22:00:51 | INFO     | Candidate URLs for: Diffusion models applied to skin and oral cancer classificat
+2026-08-01 22:00:56 | INFO     | Downloading arXiv: Improving Oral Cancer Outcomes Through Machine Learning and 
+2026-08-01 22:00:56 | INFO     | 
+2026-08-01 22:00:56 | INFO     | Candidate URLs for: Improving Oral Cancer Outcomes Through Machine Learning and 
+2026-08-01 22:00:57 | INFO     | Downloading arXiv: Novel Architecture of RPA In Oral Cancer Lesion Detection
+2026-08-01 22:00:57 | INFO     | 
+2026-08-01 22:00:57 | INFO     | Candidate URLs for: Novel Architecture of RPA In Oral Cancer Lesion Detection
+2026-08-01 22:00:58 | INFO     | Downloading arXiv: Robust Classification of Oral Cancer with Limited Training D
+2026-08-01 22:00:58 | INFO     | 
+2026-08-01 22:00:58 | INFO     | Candidate URLs for: Robust Classification of Oral Cancer with Limited Training D
+2026-08-01 22:01:03 | INFO     | Downloading CORE: Oral microbiome and oral cancer risk
+2026-08-01 22:01:04 | INFO     | 
+2026-08-01 22:01:04 | INFO     | Candidate URLs for: Oral microbiome and oral cancer risk
+2026-08-01 22:01:07 | INFO     |   [FAILED] https://core.ac.uk/download/151475529.pdf -> 404 Client Error: Not Found for url: https://pdf.core.ac.uk/corefilesystem/pdf/3061/151475529.pdf?se=2026-08-01T16%3A34%3A07Z&sp=r&sv=2026-06-06&sr=b&rscd=inline%3B%20filename%3D%22151475529.pdf%22&rsct=application/pdf&sig=Ct0Sx7AtWm//GyvZtw1O4rdeOboGlUsQgAxmambWVPs%3D
+2026-08-01 22:01:07 | INFO     | Failed all candidates: Oral microbiome and oral cancer risk
+2026-08-01 22:01:07 | INFO     | Downloading CORE: The burden of oral cancer in sub-Saharan Africa
+2026-08-01 22:01:08 | INFO     | 
+2026-08-01 22:01:08 | INFO     | Candidate URLs for: The burden of oral cancer in sub-Saharan Africa
+2026-08-01 22:01:11 | INFO     |   [FAILED] https://core.ac.uk/download/439149661.pdf -> 404 Client Error: Not Found for url: https://pdf.core.ac.uk/corefilesystem/pdf/4786/439149661.pdf?se=2026-08-01T16%3A34%3A10Z&sp=r&sv=2026-06-06&sr=b&rscd=inline%3B%20filename%3D%22439149661.pdf%22&rsct=application/pdf&sig=dl%2BF1R1LvgVdWmMgTc1VGaSvjba3xCU2ED49jfdN9rY%3D
+2026-08-01 22:01:11 | INFO     | Failed all candidates: The burden of oral cancer in sub-Saharan Africa
+2026-08-01 22:01:11 | INFO     | Downloading CORE: Diagnostic aids in the screening of oral cancer
+2026-08-01 22:01:12 | INFO     | 
+2026-08-01 22:01:12 | INFO     | Candidate URLs for: Diagnostic aids in the screening of oral cancer
+2026-08-01 22:01:15 | INFO     | Downloading CORE: Oral cancer in Taiwan: is diabetes a risk factor?
+2026-08-01 22:01:16 | INFO     | 
+2026-08-01 22:01:16 | INFO     | Candidate URLs for: Oral cancer in Taiwan: is diabetes a risk factor?
+2026-08-01 22:01:19 | INFO     |   [FAILED] https://core.ac.uk/download/199912792.pdf -> 404 Client Error: Not Found for url: https://pdf.core.ac.uk/corefilesystem/pdf/5433/199912792.pdf?se=2026-08-01T16%3A34%3A19Z&sp=r&sv=2026-06-06&sr=b&rscd=inline%3B%20filename%3D%22199912792.pdf%22&rsct=application/pdf&sig=wCS2UuVS5WKlD0hWyWxRmvN17riA14U3bDyo7dtRPpA%3D
+2026-08-01 22:01:19 | INFO     | Failed all candidates: Oral cancer in Taiwan: is diabetes a risk factor?
+2026-08-01 22:01:19 | INFO     | Downloading CORE: Oral Cancer Awareness and its Determinants among a Selected 
+2026-08-01 22:01:20 | INFO     | 
+2026-08-01 22:01:20 | INFO     | Candidate URLs for: Oral Cancer Awareness and its Determinants among a Selected 
+2026-08-01 22:01:24 | INFO     | 
+2026-08-01 22:01:24 | INFO     | ============================================================
+2026-08-01 22:01:24 | INFO     | Papers Considered : 69
+2026-08-01 22:01:24 | INFO     | Requested PDFs    : 20
+2026-08-01 22:01:24 | INFO     | Downloaded PDFs   : 20
+2026-08-01 22:01:24 | INFO     | Success Rate      : 20/69
+2026-08-01 22:01:24 | INFO     | ============================================================
+2026-08-01 22:01:24 | INFO     | Per-source breakdown:
+2026-08-01 22:01:24 | INFO     |   CORE                : 2
+2026-08-01 22:01:24 | INFO     |   Europe PMC          : 8
+2026-08-01 22:01:24 | INFO     |   PubMed              : 2
+2026-08-01 22:01:24 | INFO     |   arXiv               : 8
+2026-08-01 22:01:24 | INFO     | ============================================================
+2026-08-01 22:01:24 | INFO     | Previous Chroma collection deleted.

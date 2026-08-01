@@ -34,15 +34,9 @@ from agents.pdf_download_agent import PDFDownloadAgent
 from agents.enrichment_agent import EnrichmentAgent
 
 from utils.status_manager import publish
+from utils.logger import logger
 
 import logging
-
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s"
-)
-
-logger = logging.getLogger(__name__)
 
 
 # ==========================================================
@@ -102,13 +96,8 @@ def search_node(state: ResearchState):
 
     publish("Search Agent", "Running")
 
-    SEARCH_LIMIT = min(max(
-        state["max_papers"] * 3,30),
-        50
-    )
-
     agent = SearchAgent(
-        max_results=SEARCH_LIMIT
+        max_results=DOWNLOAD_TARGET
     )
 
     papers = agent.run(
@@ -130,6 +119,10 @@ def search_node(state: ResearchState):
     # PDF Download
     ####################################################
 
+    logger.info("=" * 60)
+    logger.info("START PDF DOWNLOAD")
+    logger.info("=" * 60)
+
     downloader = PDFDownloadAgent()
 
     papers = downloader.download(
@@ -137,15 +130,20 @@ def search_node(state: ResearchState):
         max_downloads=DOWNLOAD_TARGET
     )
 
+    logger.info("=" * 60)
+    logger.info("PDF DOWNLOAD FINISHED")
+    logger.info("=" * 60)
+
     downloaded_count = len(papers)
     
     
     
-    print()
-    print("=" * 60)
-    print(f"Ranked Papers Available : {retrieved_count}")
-    print(f"Target Downloads        : {DOWNLOAD_TARGET}")
-    print("=" * 60)
+    logger.info("")
+    logger.info("=" * 60)
+    logger.info(f"Ranked Papers Available : {retrieved_count}")
+    logger.info(f"Target Downloads        : {DOWNLOAD_TARGET}")
+    logger.info(f"Successful Downloads    : {downloaded_count}")
+    logger.info("=" * 60)
 
     # validator = PDFValidationAgent()
 
@@ -530,8 +528,8 @@ if __name__ == "__main__":
 
     result = graph.invoke(state)
 
-    print("\n========== EXECUTION LOG ==========\n")
+    logger.info("\n========== EXECUTION LOG ==========\n")
 
     for item in result["log"]:
 
-        print(item)
+        logger.info(item)

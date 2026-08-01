@@ -19,7 +19,7 @@ This module computes
 
 from dataclasses import dataclass
 from typing import List
-
+from utils.logger import logger
 
 # ==========================================================
 # Result Object
@@ -300,14 +300,14 @@ if __name__ == "__main__":
 
     result = analyzer.analyze(hits)
 
-    print()
+    logger.info("")
 
-    print("="*60)
+    logger.info("="*60)
 
-    print("Evidence Analysis")
+    logger.info("Evidence Analysis")
 
-    print("="*60)
+    logger.info("="*60)
 
-    print()
+    logger.info("")
 
-    print(result)
+    logger.info(result)
