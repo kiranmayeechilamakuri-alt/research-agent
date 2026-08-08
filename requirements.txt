@@ -10,9 +10,9 @@ streamlit>=1.45.0
 groq
 grpcio==1.74.0
 grpcio-status
-openai
 fastapi 
 uvicorn 
 python-multipart
 pybtex
 biopython
+openai==1.39.0

@@ -13,6 +13,7 @@ from config import GROQ_API_KEY, GROQ_MODEL
 from agents.vector_store import VectorStore
 from agents.evidence_analyzer import EvidenceAnalyzer
 from utils.logger import logger
+from agents.intent_detection_agent import IntentDetectionAgent
 
 SYSTEM_PROMPT = """
 You are a research synthesis assistant.
@@ -38,7 +39,7 @@ class RAGAgent:
 
         self.store = vector_store or VectorStore()
         self.analyzer = EvidenceAnalyzer()
-
+        self.intent_detector = IntentDetectionAgent()
         self.client = OpenAI(
             api_key=GROQ_API_KEY,
             base_url="https://api.groq.com/openai/v1"
@@ -46,11 +47,22 @@ class RAGAgent:
 
         self.model = GROQ_MODEL
 
-    def retrieve(self, question: str, k: int = 5) -> List[Dict]:
+    def retrieve(self, question: str) -> List[Dict]:
+
+        intent = self.intent_detector.detect(question)
+
+        logger.info("=" * 60)
+        logger.info("Intent Detection")
+        logger.info("=" * 60)
+        logger.info(f"Intent              : {intent.intent}")
+        logger.info(f"Retrieval K         : {intent.retrieval_k}")
+        logger.info(f"Chunks per Paper    : {intent.max_chunks_per_paper}")
+        logger.info("=" * 60)
 
         return self.store.query(
-            question,
-            n_results=k
+            query_text=question,
+            n_results=intent.retrieval_k,
+            max_chunks_per_paper=intent.max_chunks_per_paper
         )
 
     def build_context(self, hits: List[Dict]) -> str:
@@ -90,9 +102,9 @@ class RAGAgent:
 
         return "\n\n-------------------------\n\n".join(blocks)
 
-    def answer(self, question: str, k: int = 5) -> Dict:
+    def answer(self, question: str) -> Dict:
 
-        hits = self.retrieve(question, k)
+        hits = self.retrieve(question)
 
         if len(hits) == 0:
 
@@ -121,67 +133,59 @@ class RAGAgent:
         logger.info(f"Reason             : {analysis.reason}")
         logger.info("=======================================\n")
         
-        logger.info("\nRetrieved Documents\n")
-
+        logger.info("=" * 60)
+        logger.info("Retrieved Documents")
+        logger.info("=" * 60)
         for i, hit in enumerate(hits, start=1):
 
             logger.info("=" * 70)
 
-            logger.info(i)
-
-            logger.info(hit["metadata"]["paper_title"])
-
-            logger.info(hit["distance"])
-
-        papers = sorted(
-
-            list(
-
-                set(
-
-                    h["metadata"]["paper_title"]
-
-                    for h in hits
-
-                )
-
+            logger.info(
+                f"{i:02d}. "
+                f"{hit['metadata']['paper_title'][:80]}"
             )
 
-        )
+            logger.info(
+                f"Similarity Distance : {hit['distance']:.4f}"
+            )
+
+            logger.info(
+                f"Published           : "
+                f"{hit['metadata'].get('published', 'Unknown')}"
+            )
+
+            logger.info("-" * 60)
+
 
         # ------------------------------------------
-        # Reject if confidence is LOW
+        # Low confidence retrieval
         # ------------------------------------------
 
         if not analysis.allow_answer:
 
-            return {
+            logger.warning(
 
-                "answer": (
-                    "I couldn't find enough supporting evidence "
-                    "in the indexed literature to answer this "
-                    "question reliably."
-                ),
+                "Low confidence retrieval. "
+                "Sending retrieved evidence to LLM anyway."
+                )
 
-                "sources": papers,
+                
 
-                "confidence": analysis.confidence_score,
+        unique_hits = {}
 
-                "confidence_level": analysis.confidence_level,
+        for hit in hits:
 
-                "reason": analysis.reason,
+            title = hit["metadata"]["paper_title"]
 
-                "retrieved_chunks": analysis.retrieved_chunks,
+            if title not in unique_hits:
 
-                "unique_papers": analysis.unique_papers,
+                unique_hits[title] = hit
+                
+        papers = sorted(unique_hits.keys())
 
-                "average_similarity": analysis.average_similarity,
-
-                "maximum_similarity": analysis.maximum_similarity
-
-            }    
-
-        context = self.build_context(hits)
+        context = self.build_context(
+            list(unique_hits.values())
+        )
 
         prompt = f"""
         Evidence Confidence
@@ -198,9 +202,28 @@ class RAGAgent:
 
         Instructions
 
-        Use ONLY the retrieved passages.
+        Use ONLY the retrieved evidence.
 
-        If information is missing, explicitly state that.
+        You may use BOTH
+
+        • Paper metadata
+        • Retrieved content
+
+        For comparison questions,
+        compare the retrieved papers.
+
+        For summary questions,
+        summarize each retrieved paper.
+
+        For metadata questions
+        (list papers, count papers,
+        publication year, authors, journals),
+        answer using the retrieved metadata.
+
+        Always cite the paper title.
+
+        If the retrieved evidence is incomplete,
+        say so explicitly.
 
         Do not invent facts.
         """
@@ -229,14 +252,7 @@ class RAGAgent:
 
         answer = response.choices[0].message.content.strip()
 
-        papers = sorted(
-            list(
-                set(
-                    h["metadata"]["paper_title"]
-                    for h in hits
-                )
-            )
-        )
+        
 
         return {
 
